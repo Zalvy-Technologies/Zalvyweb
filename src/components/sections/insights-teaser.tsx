@@ -44,7 +44,7 @@ export function InsightsTeaser() {
                 icon={ArrowRight}
                 size="xs"
                 aria-hidden
-                className="text-foreground-subtle hidden shrink-0 transition-transform duration-200 group-hover:translate-x-1 md:block"
+                className="text-foreground-decorative hidden shrink-0 transition-transform duration-200 group-hover:translate-x-1 md:block"
               />
             </Link>
           </Reveal>

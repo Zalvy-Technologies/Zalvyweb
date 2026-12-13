@@ -19,7 +19,7 @@ export interface EmptyStateProps {
  * EmptyState — Reusable zero-data placeholder component.
  */
 export function EmptyState({
-  icon = <FolderOpen className="text-foreground-subtle size-8" />,
+  icon = <FolderOpen className="text-foreground-decorative size-8" />,
   title,
   description,
   action,

@@ -4,45 +4,7 @@ import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import { Reveal } from "@/components/ui/reveal";
-
-interface Division {
-  index: string;
-  name: string;
-  headline: string;
-  capabilities: string[];
-  href: string;
-}
-
-export const DIVISIONS: Division[] = [
-  {
-    index: "01",
-    name: "Shribhuti Technologies",
-    headline: "Intelligent systems for enterprises.",
-    capabilities: ["AI Systems", "Automation", "Software", "Integration"],
-    href: "/technology",
-  },
-  {
-    index: "02",
-    name: "Shribhuti Education",
-    headline: "Industry-ready talent, built by practice.",
-    capabilities: ["Projects", "Training", "Portfolios", "Placement"],
-    href: "/education",
-  },
-  {
-    index: "03",
-    name: "Shribhuti Labs",
-    headline: "Research that becomes product.",
-    capabilities: ["Research", "Prototypes", "Invention"],
-    href: "/labs",
-  },
-  {
-    index: "04",
-    name: "Shribhuti Ventures",
-    headline: "New companies from group capability.",
-    capabilities: ["Founding", "Backing", "Scale"],
-    href: "/ventures",
-  },
-];
+import { DIVISIONS } from "@/data/divisions";
 
 /**
  * `DivisionsIndex` — the group's operating companies as an annual-report

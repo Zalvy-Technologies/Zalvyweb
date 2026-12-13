@@ -35,13 +35,14 @@ export const DEFAULT_STAGE: Stage = { intent: "partnership" };
  * | Route | Intent | Reader's stage |
  * |---|---|---|
  * | `/technology` | `enterprise` | evaluating a deployment |
- * | `/education` | `education` | participant, applicant, or institution |
+ * | `/internships` | `education` | participant, applicant, or institution |
  * | `/labs` | `partnership` | research collaboration or prototype commission |
  * | `/ventures` | `ventures` | venture idea, market, or investment |
  */
 const STAGES: Record<string, Stage> = {
   "/technology": { intent: "enterprise" },
   "/education": { intent: "education" },
+  "/internships": { intent: "education" },
   "/labs": { intent: "partnership" },
   "/ventures": { intent: "ventures" },
 };

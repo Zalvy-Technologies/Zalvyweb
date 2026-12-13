@@ -40,7 +40,7 @@ export default function PrivacyPage() {
             {site.legalName} (&ldquo;Shribhuti,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
             &ldquo;our&rdquo;) is committed to protecting your privacy. This Privacy Policy explains
             how we collect, use, disclose, and safeguard your information when you visit our website
-            shribhuti.com, use our platform services, or interact with us through other channels.
+            this website, use our platform services, or interact with us through other channels.
           </p>
           <p>
             By using the Shribhuti platform or website, you agree to the collection and use of

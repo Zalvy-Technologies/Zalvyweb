@@ -5,30 +5,7 @@ import { Icon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/cn";
-
-type DivisionKey = "technology" | "education" | "labs" | "ventures";
-
-const SIBLINGS: { key: DivisionKey; name: string; line: string; href: string }[] = [
-  {
-    key: "technology",
-    name: "Technologies",
-    line: "Intelligent systems for enterprises.",
-    href: "/technology",
-  },
-  {
-    key: "education",
-    name: "Education",
-    line: "Industry-ready talent, built by practice.",
-    href: "/education",
-  },
-  { key: "labs", name: "Labs", line: "Research that becomes product.", href: "/labs" },
-  {
-    key: "ventures",
-    name: "Ventures",
-    line: "New companies from group capability.",
-    href: "/ventures",
-  },
-];
+import { DIVISIONS, type DivisionKey } from "@/data/divisions";
 
 /**
  * `DivisionLinks` — the horizontal journey between divisions.
@@ -47,7 +24,7 @@ export function DivisionLinks({ current }: { current?: DivisionKey }) {
         </Reveal>
 
         <ul className="border-border bg-border grid list-none grid-cols-1 gap-px overflow-hidden rounded-2xl border p-0 sm:grid-cols-2 lg:grid-cols-4">
-          {SIBLINGS.map((sibling, i) => {
+          {DIVISIONS.map((sibling, i) => {
             const isCurrent = sibling.key === current;
             return (
               <Reveal
@@ -63,9 +40,9 @@ export function DivisionLinks({ current }: { current?: DivisionKey }) {
                       You are here
                     </span>
                     <span className="text-foreground text-[1.0625rem] font-medium tracking-[-0.01em]">
-                      Shribhuti {sibling.name}
+                      Shribhuti {sibling.shortName}
                     </span>
-                    <span className="t-caption text-foreground-subtle">{sibling.line}</span>
+                    <span className="t-caption text-foreground-subtle">{sibling.headline}</span>
                   </div>
                 ) : (
                   <Link
@@ -83,13 +60,13 @@ export function DivisionLinks({ current }: { current?: DivisionKey }) {
                         icon={ArrowRight}
                         size="xs"
                         aria-hidden
-                        className="text-foreground-subtle transition-transform duration-300 group-hover:translate-x-0.5"
+                        className="text-foreground-decorative transition-transform duration-300 group-hover:translate-x-0.5"
                       />
                     </span>
                     <span className="text-foreground text-[1.0625rem] font-medium tracking-[-0.01em]">
-                      Shribhuti {sibling.name}
+                      Shribhuti {sibling.shortName}
                     </span>
-                    <span className="t-caption text-foreground-subtle">{sibling.line}</span>
+                    <span className="t-caption text-foreground-subtle">{sibling.headline}</span>
                   </Link>
                 )}
               </Reveal>

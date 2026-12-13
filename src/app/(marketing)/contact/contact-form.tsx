@@ -203,7 +203,7 @@ export function ContactForm() {
                         icon={ArrowRight}
                         size="xs"
                         aria-hidden
-                        className="text-foreground-subtle -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                        className="text-foreground-decorative -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                       />
                     </Link>
                   </li>

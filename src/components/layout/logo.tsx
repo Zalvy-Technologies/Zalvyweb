@@ -2,42 +2,41 @@ import { type HTMLAttributes, memo } from "react";
 import { cn } from "@/lib/cn";
 
 export interface LogoProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Width/size of the monogram in `px`. */
+  /** Width of the monogram in `px`; height follows the 3:2 viewBox. */
   width?: number;
-  /** Height in `px` (defaults to width if not specified). */
   height?: number;
   /** When `true`, omits the wordmark and renders the monogram alone. */
   markOnly?: boolean;
-  /** Custom className */
+  /** Draw the stroke once. Disabled automatically under reduced motion. */
+  animated?: boolean;
   className?: string;
   /** Kept for API compatibility — the monogram is inline SVG, never lazy. */
   priority?: boolean;
 }
 
+/** The single continuous-line infinity/S path, mirrored around x=60. */
+export const SHRIBHUTI_MARK_PATH =
+  "M60 40C60 15 45 8 32 8C16 8 8 20 8 40C8 60 16 72 32 72C45 72 60 65 60 40C60 15 75 8 88 8C104 8 112 20 112 40C112 60 104 72 88 72C75 72 60 65 60 40Z";
+
 /**
- * `Logo` — SHRIBHUTI GROUP's official identity lockup.
- *
- * - **Monogram:** a geometric serpentine *S* drawn as a single stroked path —
- *   legible down to 16px, works in one colour, no image asset required.
- * - **Wordmark:** `SHRIBHUTI` over `GROUP` in tracked small caps — the parent
- *   brand always carries its descriptor, never the divisions' names.
- *
- * Rendered as real text for screen readers; the decorative path is aria-hidden.
+ * `Logo` — SHRIBHUTI GROUP's continuous-line infinity mark and wordmark.
+ * The decorative SVG inherits currentColor; the words remain real text.
  */
 export const Logo = memo(function Logo({
   width = 30,
   height,
   markOnly = false,
+  animated = false,
   className,
   priority: _priority,
   ...props
 }: LogoProps) {
   const size = width;
-  const markHeight = height ?? size;
+  const markHeight = height ?? (size * 2) / 3;
 
   const mark = (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="0 0 120 80"
       width={size}
       height={markHeight}
       aria-hidden="true"
@@ -45,26 +44,15 @@ export const Logo = memo(function Logo({
       className="text-foreground shrink-0"
       style={{ width: `${String(size)}px`, height: `${String(markHeight)}px` }}
     >
-      <defs>
-        <linearGradient
-          id="shribhuti-mark-chrome"
-          x1="8"
-          y1="6"
-          x2="32"
-          y2="34"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0" stopColor="currentColor" stopOpacity="1" />
-          <stop offset="1" stopColor="currentColor" stopOpacity="0.55" />
-        </linearGradient>
-      </defs>
       <path
-        d="M30 8 H17 A6 6 0 0 0 17 20 H23 A6 6 0 0 1 23 32 H10"
+        d={SHRIBHUTI_MARK_PATH}
         fill="none"
-        stroke="url(#shribhuti-mark-chrome)"
-        strokeWidth="3.6"
+        stroke="currentColor"
+        strokeWidth="5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        pathLength={320}
+        className={animated ? "logo-draw" : undefined}
       />
     </svg>
   );
@@ -88,19 +76,15 @@ export const Logo = memo(function Logo({
       {mark}
       <span className="flex flex-col gap-[3px] leading-none">
         <span
-          className="text-foreground font-display text-[0.9375rem] font-semibold"
-          style={{ letterSpacing: "0.055em" }}
+          className="text-foreground font-serif text-[1rem] font-normal"
+          style={{ letterSpacing: "0.12em" }}
         >
           SHRIBHUTI
         </span>
-        {/* A whitespace text node between the two wordmark lines. The flex
-            column ignores whitespace-only children for layout, but the DOM
-            text becomes "SHRIBHUTI GROUP" — two words, not one run-together
-            token — so the visible label matches the link's accessible name
-            (axe `label-content-name-mismatch`, Phase 13). */}
+        {/* Keeps the extracted text "SHRIBHUTI GROUP", not one run-together token. */}
         {" "}
         <span
-          className="text-foreground-muted font-display text-[0.5rem] font-medium"
+          className="text-foreground-muted font-display text-[0.5rem] font-light"
           style={{ letterSpacing: "0.46em" }}
         >
           GROUP

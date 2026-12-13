@@ -120,7 +120,7 @@ export const INSIGHTS: Insight[] = [
       {
         heading: "How verification works",
         paragraphs: [
-          "Every completion issues a credential bound to a public record. An employer, a college, or a recruiter opens shribhuti.com/verify, enters the credential, and sees the record — no account, no email, no request to the issuing team.",
+          "Every completion issues a credential bound to a public record. An employer, a college, or a recruiter opens the public verification page, enters the credential, and sees the record — no account, no email, no request to the issuing team.",
           "Verification is a property of the system rather than a service someone has to ask for. That distinction is the whole design.",
         ],
       },

@@ -1,6 +1,6 @@
 ﻿import type { MetadataRoute } from "next";
 
-import { site } from "@/lib/site";
+import { absoluteUrl, SITE_URL } from "@/lib/site-url";
 
 /**
  * Standard robots policy — fully crawlable marketing surface, rep listens back
@@ -20,7 +20,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: `${site.url}/sitemap.xml`,
-    host: site.url,
+    sitemap: absoluteUrl("/sitemap.xml"),
+    host: SITE_URL,
   };
 }

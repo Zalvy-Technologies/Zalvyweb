@@ -34,8 +34,25 @@ export function validateEnv(): EnvSchema {
       : process.env.NODE_ENV === "test"
         ? "test"
         : "development";
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL ?? "https://shribhuti.com";
+  const configuredSiteUrl =
+    process.env.SITE_URL ?? (nodeEnv === "test" ? "https://example.test" : undefined);
+  let siteUrl: string;
+  try {
+    if (!configuredSiteUrl) {
+      throw new Error("SITE_URL is required (for example, https://www.example.com)");
+    }
+    const parsed = new URL(configuredSiteUrl);
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error("SITE_URL must use http or https");
+    }
+    if (parsed.pathname !== "/" || parsed.search || parsed.hash) {
+      throw new Error("SITE_URL must be an origin without a path, query, or fragment");
+    }
+    siteUrl = parsed.origin;
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : "invalid URL";
+    throw new Error(`[ENV] Invalid SITE_URL: ${reason}`);
+  }
   const sessionSecret = process.env.SESSION_SECRET ?? "default-dev-secret-shribhuti-32-chars-key!";
   const enableRateLimiting = parseBoolean(process.env.ENABLE_RATE_LIMITING, true);
   const googleGenAiApiKey = process.env.GOOGLE_GENAI_API_KEY ?? process.env.GEMINI_API_KEY;

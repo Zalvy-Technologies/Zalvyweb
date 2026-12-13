@@ -18,7 +18,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = buildPageMetadata({
   title: "Who We Are",
   description:
-    "Shribhuti Group is a technology-driven business group founded in 2024 — building intelligent technology, developing practical talent, and creating scalable ventures.",
+    "Shribhuti Group is a premium technology and education company — building AI software and intelligent automation for business, and virtual internships with real projects and mentorship for students.",
   path: "/about",
 });
 
@@ -72,12 +72,12 @@ export default function AboutPage() {
             <em className="font-serif text-[1.06em] font-normal italic">Transformation.</em>
           </>
         }
-        description="Shribhuti Group is a technology-driven business group — four divisions held to one engineering standard: intelligent systems, practical talent, and ventures designed to scale. We operate with the discipline of an institution and the pace of a product company."
+        description="Shribhuti Group is a premium technology and education company. We build AI software and intelligent automation for business, and virtual internships with real projects and mentorship for students."
         metrics={[
-          { label: "Founded", value: String(site.founded) },
+          { label: "Focus", value: "AI + Education" },
           { label: "Divisions", value: "04" },
           { label: "Standard", value: "One group" },
-          { label: "Origin", value: "India" },
+          { label: "Audiences", value: "Business + students" },
         ]}
       />
 
@@ -92,12 +92,12 @@ export default function AboutPage() {
               />
               <p className="t-overline text-foreground-muted">Mission</p>
               <h2 className="text-foreground text-[1.5rem] font-medium tracking-[-0.02em] md:text-[1.75rem]">
-                Build intelligence and capability that move real industries forward.
+                Apply intelligence without losing precision.
               </h2>
               <p className="t-body t-muted leading-relaxed">
-                We engineer technology that enterprises depend on, develop people who can run it,
-                and turn both into ventures with global ambition — measured by what works in
-                production, not by what looks good in a deck.
+                We build AI software and intelligent automation for business, and virtual
+                internships with real projects and mentorship for students. Useful systems and
+                verifiable experience matter more than presentation.
               </p>
             </div>
           </Reveal>
@@ -110,12 +110,12 @@ export default function AboutPage() {
               />
               <p className="t-overline text-foreground-muted">Vision</p>
               <h2 className="text-foreground text-[1.5rem] font-medium tracking-[-0.02em] md:text-[1.75rem]">
-                A business group from India, built to global standard.
+                Intelligence without limits.
               </h2>
               <p className="t-body t-muted leading-relaxed">
-                Shribhuti is being built for the long horizon — a group where each division
-                compounds the strength of the others, and where the ventures of tomorrow inherit the
-                systems and talent of today.
+                Possibility means little without precision. Shribhuti Group is built to expand:
+                new ventures will inherit the same engineering standard, the same focus on useful
+                work, and the same respect for evidence.
               </p>
             </div>
           </Reveal>
@@ -176,8 +176,8 @@ export default function AboutPage() {
                   className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
                 />
                 <p className="text-foreground font-serif text-[1.25rem] leading-[1.5] italic md:text-[1.375rem]">
-                  “We are building an institution that outlasts any single product — one that keeps
-                  creating capability long after the first system ships.”
+                  Technology for business. Experience for students. New ventures on the same
+                  standard.
                 </p>
                 <div className="border-border mt-7 flex flex-col gap-1 border-t pt-5">
                   <p className="text-foreground t-body-sm font-medium">{site.founder}</p>

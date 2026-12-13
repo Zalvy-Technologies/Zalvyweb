@@ -17,9 +17,9 @@ import { TECHNOLOGY_FAQ } from "@/data/faq";
 import { ENGAGEMENT, POSTURE } from "@/data/trust";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Technology Services",
+  title: "AI Software & Automation",
   description:
-    "Six enterprise capabilities from Shribhuti Technologies — AI systems, workflow automation, enterprise software, data intelligence, cloud solutions, and business integration.",
+    "AI-powered software, products, and intelligent automation for businesses and individuals — engineered for production with clear controls and human oversight.",
   path: "/technology",
 });
 
@@ -72,11 +72,11 @@ export default function TechnologyPage() {
         eyebrow="Shribhuti Technologies"
         title={
           <>
-            Intelligent systems for{" "}
-            <em className="font-serif text-[1.06em] font-normal italic">enterprises.</em>
+            AI software and intelligent automation for{" "}
+            <em className="font-serif text-[1.06em] font-normal italic">business.</em>
           </>
         }
-        description="Six capabilities that move business outcomes — engineered, operated, and supported to an enterprise standard. Every engagement is judged by what the system does in production, not by what it demos."
+        description="AI-powered software, products, and intelligent automation for businesses and individuals. Built for real operations, with clear controls and human oversight."
         metrics={[
           { label: "Capabilities", value: "06" },
           { label: "Delivery", value: "Production-first" },
@@ -98,13 +98,13 @@ export default function TechnologyPage() {
         title="What we build."
         description="Each capability ships with a stated business outcome — because technology that cannot name its result is a cost, not an asset."
         href="/contact?intent=enterprise"
-        linkLabel="Discuss a deployment"
+        linkLabel="Start a project"
       />
 
       <MidPageCta
         title="Start with one system."
         description="Engagements begin with a single workflow or architecture review — scoped, observed, and proven in production before anything scales."
-        primaryLabel="Discuss a Deployment"
+        primaryLabel="Start a project"
         primaryHref="/contact?intent=enterprise"
         secondaryLabel="See How We Work"
         secondaryHref="#engagement"
@@ -184,7 +184,7 @@ export default function TechnologyPage() {
       <GroupCta
         title="Deploy with Shribhuti."
         description="Bring the system, the process, or the problem. We will bring the architecture — and a plan that survives contact with production."
-        primaryLabel="Discuss a Deployment"
+        primaryLabel="Start a project"
         primaryHref="/contact?intent=enterprise"
         secondaryLabel="Our Companies"
         secondaryHref="/companies"

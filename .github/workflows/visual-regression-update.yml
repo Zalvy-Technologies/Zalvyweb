@@ -1,0 +1,56 @@
+name: Update Visual Baselines
+
+# The only workflow permitted to rewrite expected screenshots. Run it manually
+# after an intentional visual change, review the resulting commit, then let the
+# verify-only Visual Regression workflow gate subsequent changes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Regenerate and commit Linux baselines
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Build
+        run: npm run build
+        env:
+          NODE_ENV: production
+
+      - name: Regenerate Linux baselines
+        run: npx playwright test e2e/visual-regression.spec.ts --update-snapshots
+        env:
+          NODE_ENV: production
+          CI: true
+
+      - name: Commit changed baselines
+        run: |
+          git add e2e/visual-regression.spec.ts-snapshots
+          if git diff --cached --quiet; then
+            echo "No baseline changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "test(visual): update Linux baselines"
+          git push

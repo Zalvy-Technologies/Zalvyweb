@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { validateEnv } from "./src/lib/env";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -11,6 +12,10 @@ import { fileURLToPath } from "node:url";
  * Middleware also injects CSRF tokens, rate limits, and security headers.
  */
 const isVercel = Boolean(process.env.VERCEL);
+
+// Fail the build immediately if SITE_URL or another required environment value
+// is malformed. `.env.production` supplies the non-secret deployment origin.
+validateEnv();
 
 const nextConfig: NextConfig = {
   // Produces a minimal self-contained server used by the production Docker image.
@@ -46,6 +51,9 @@ const nextConfig: NextConfig = {
 
   // ─── BUNDLE OPTIMIZATION ───
   experimental: {
+    // Inline the small production CSS payload to remove a render-blocking
+    // request on slow connections. CSP already permits inline styles.
+    inlineCss: true,
     optimizePackageImports: [
       "lucide-react",
       "@radix-ui/react-accordion",
@@ -54,7 +62,6 @@ const nextConfig: NextConfig = {
       "@radix-ui/react-tooltip",
       "@radix-ui/react-switch",
       "@radix-ui/react-label",
-      "motion",
     ],
     webpackBuildWorker: true,
   },
@@ -151,8 +158,10 @@ const nextConfig: NextConfig = {
       { source: "/pricing", destination: "/contact", permanent: true },
       { source: "/pricing/:path*", destination: "/contact", permanent: true },
 
-      { source: "/careers", destination: "/education", permanent: true },
-      { source: "/careers/:path*", destination: "/education", permanent: true },
+      { source: "/careers", destination: "/internships", permanent: true },
+      { source: "/careers/:path*", destination: "/internships", permanent: true },
+      { source: "/education", destination: "/internships", permanent: true },
+      { source: "/education/:path*", destination: "/internships", permanent: true },
 
       { source: "/search", destination: "/", permanent: true },
       { source: "/search/:path*", destination: "/", permanent: true },

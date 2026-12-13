@@ -162,7 +162,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
                 </a>
               )}
               {!last ? (
-                <span aria-hidden className="text-foreground-subtle/50">
+                <span aria-hidden className="text-foreground-decorative/50">
                   /
                 </span>
               ) : null}

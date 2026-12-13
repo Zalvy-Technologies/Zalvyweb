@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "numberOfRuns": 1,
+      "numberOfRuns": 3,
       "startServerCommand": "node scripts/e2e-server.mjs",
       "startServerReadyPattern": "Ready in",
       "startServerReadyTimeout": 60000,
@@ -21,34 +21,34 @@
         "categories:performance": [
           "error",
           {
-            "minScore": 0.8
+            "minScore": 0.95
           }
         ],
         "categories:accessibility": [
           "error",
           {
-            "minScore": 0.9
+            "minScore": 0.95
           }
         ],
         "categories:best-practices": [
           "error",
           {
-            "minScore": 0.9
+            "minScore": 0.95
           }
         ],
         "categories:seo": [
           "error",
           {
-            "minScore": 0.9
+            "minScore": 0.95
           }
         ],
         "largest-contentful-paint": [
           "error",
           {
-            "maxNumericValue": 4000
+            "maxNumericValue": 2000
           }
         ],
-        "first-input-delay": [
+        "total-blocking-time": [
           "error",
           {
             "maxNumericValue": 200
@@ -57,7 +57,7 @@
         "cumulative-layout-shift": [
           "error",
           {
-            "maxNumericValue": 0.2
+            "maxNumericValue": 0.05
           }
         ],
         "interactive": [
@@ -72,7 +72,7 @@
             "maxNumericValue": 2500000
           }
         ],
-        "script-bootup-time-is-not-too-long": [
+        "bootup-time": [
           "error",
           {
             "maxNumericValue": 1500

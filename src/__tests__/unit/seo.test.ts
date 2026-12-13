@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site-url";
 
 /**
  * G10 (Phase 11) — canonical and per-route metadata regression net.
@@ -106,7 +107,7 @@ describe("buildPageMetadata", () => {
 
   it("emits an absolute OpenGraph URL", () => {
     const meta = buildPageMetadata({ title: "T", description: "D", path: "/about" });
-    expect(meta.openGraph?.url).toBe(new URL("/about", site.url).toString());
+    expect(meta.openGraph?.url).toBe(absoluteUrl("/about"));
   });
 
   it("indexes by default and honours indexable: false", () => {

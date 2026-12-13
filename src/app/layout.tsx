@@ -10,7 +10,9 @@ import { WebVitalsReporter } from "@/components/analytics/web-vitals";
 import { RoutePrefetch } from "@/components/analytics/route-prefetch";
 import { CspNonceInjector } from "@/components/ui/csp-nonce-injector";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { RevealController } from "@/components/ui/reveal-controller";
 import { site } from "@/lib/site";
+import { SITE_URL } from "@/lib/site-url";
 
 /**
  * Self-hosted type. Inter carries the entire interface; Instrument Serif Italic
@@ -50,7 +52,7 @@ const editorial = Instrument_Serif({
  * that the App Router renderer manages itself.
  */
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${site.name} — ${site.tagline}`,
     template: `%s — ${site.name}`,
@@ -77,15 +79,16 @@ export const metadata: Metadata = {
   // is the safe failure — search engines fall back to the request URL.
   icons: {
     icon: [
-      { url: "/icons/favicon.svg", type: "image/svg+xml" },
-      { url: "/icons/apple-touch-icon.svg", type: "image/svg+xml" },
+      { url: "/brand/favicon.svg", type: "image/svg+xml" },
+      { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/favicon-512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/icons/apple-touch-icon.svg", sizes: "any", type: "image/svg+xml" }],
+    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     type: "website",
     locale: site.locale,
-    url: site.url,
+    url: SITE_URL,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
     siteName: site.legalName,
@@ -148,6 +151,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <ThemeProvider defaultTheme="dark" enableSystem>
           <ScrollProgress />
+          <RevealController />
           {children}
           <CspNonceInjector />
         </ThemeProvider>

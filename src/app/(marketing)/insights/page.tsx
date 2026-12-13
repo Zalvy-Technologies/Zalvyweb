@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { blogSchema } from "@/lib/json-ld";
 import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site-url";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Breadcrumb } from "@/components/layout/page-primitives";
 import { Container } from "@/components/ui/container";
@@ -26,10 +27,10 @@ const insightsJsonLd = blogSchema(
   INSIGHTS.map((post) => ({
     headline: post.title,
     description: post.description,
-    url: `${site.url}/insights/${post.slug}`,
+    url: absoluteUrl(`/insights/${post.slug}`),
     datePublished: post.publishedAt,
     author: { name: site.legalName, type: "Organization" as const },
-    image: `${site.url}${site.ogImage}`,
+    image: absoluteUrl(site.ogImage),
   })),
 );
 

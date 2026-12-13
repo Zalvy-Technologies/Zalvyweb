@@ -27,17 +27,17 @@ export class InMemoryKnowledgeStore implements IKnowledgeStore {
         id: "Shribhuti-overview",
         title: "Shribhuti Platform Overview & Vision",
         source: "src/data/knowledge/platform-overview.md",
-        content: `Shribhuti Group is a technology-driven business group operating four divisions: Technologies, Education, Labs, and Ventures.
-We build production AI systems and enterprise automation, develop practical talent through project-based learning, issue verifiable credentials, and form new ventures from proven capability.
-Participants on Shribhuti build real-world AI microservices, earn verifiable completion credentials, and progress into industry roles with portfolios that prove their work.`,
+        content: `Shribhuti Group is a premium technology and education company operating four divisions: Technologies, Internships, Labs, and Ventures.
+We build AI-powered software and intelligent automation for business, and virtual internships with real projects and mentorship for students.
+Completed work can receive a credential with a verification QR. New ventures are added under the same brand and operating standard.`,
       },
       {
-        id: "Shribhuti-education",
-        title: "Shribhuti Education — Engineering Accelerator & Process",
-        source: "src/data/knowledge/engineering-accelerator.md",
-        content: `Shribhuti Education runs a selective 8-12 week practical engineering accelerator.
-Participants work in small squads building real production features such as AI chatbots, RAG pipelines, code interpreters, and automated workflows.
-Key benefits include 1-on-1 mentorship, a verified GitHub project portfolio, verifiable completion credentials, and career advancement support.`,
+        id: "Shribhuti-internships",
+        title: "Shribhuti Internships — Projects, Mentorship & Verification",
+        source: "src/data/knowledge/internships.md",
+        content: `Shribhuti Internships offers virtual, project-based programs across AI/ML, Web, Data, and Automation.
+Participants build real projects with mentorship and can receive a credential with a publicly checkable verification QR.
+Program duration, cohort dates, eligibility, selection criteria, mentor assignments, fees, stipends, and openings: NEEDS OWNER CONFIRMATION.`,
       },
       {
         id: "SHRIBHUTI-Certificates",

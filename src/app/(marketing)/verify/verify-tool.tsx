@@ -93,7 +93,7 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
           {/* Search Form */}
           <form onSubmit={handleFormSubmit} className="mx-auto mt-8 flex max-w-lg gap-2">
             <div className="relative flex-1">
-              <Search className="text-foreground-subtle absolute top-3.5 left-4 h-4 w-4" />
+              <Search className="text-foreground-decorative absolute top-3.5 left-4 h-4 w-4" />
               <input
                 type="text"
                 value={searchId}
@@ -179,7 +179,7 @@ export function CertificateVerificationTool({ initialId }: { initialId?: string 
                         ISSUED DATE & AUTHORITY
                       </span>
                       <div className="text-foreground-muted flex items-center gap-2 text-xs">
-                        <Calendar className="text-foreground-subtle h-4 w-4" />
+                        <Calendar className="text-foreground-decorative h-4 w-4" />
                         <span>
                           {activeCert.issueDate} — {activeCert.issuer}
                         </span>

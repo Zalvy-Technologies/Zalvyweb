@@ -41,38 +41,41 @@ export const CONTACT_FAQ: FaqItem[] = [
   {
     question: "Can I verify a credential the group has issued?",
     answer:
-      "Yes. Every credential can be checked at shribhuti.com/verify — no account, and no request to the issuing team.",
+      "Yes. Every credential can be checked at the public verification page — no account, and no request to the issuing team.",
   },
 ];
 
-/** `/education` — the questions participants and institutions actually ask. */
-export const EDUCATION_FAQ: FaqItem[] = [
+/** `/internships` — the questions prospective interns actually ask. */
+export const INTERNSHIP_FAQ: FaqItem[] = [
   {
-    question: "How does admission work?",
+    question: "Is this a virtual internship?",
     answer:
-      "Admission is by application and technical screening. Cohorts stay small enough for real review, so screening decides fit rather than first-come order.",
+      "Yes. The internship is virtual and project-based. You build useful work with mentorship rather than watching a sequence of tutorials.",
   },
   {
-    question: "What do participants actually do?",
+    question: "Which tracks are available?",
     answer:
-      "They deliver project work the way product teams do — scoped, reviewed, and shipped — on real requirements with real deadlines and real code review.",
+      "AI/ML, Web, Data, and Automation. Each track is centered on a real project and a reviewable outcome.",
   },
   {
-    question: "What leaves with the participant?",
+    question: "Will I receive mentorship?",
     answer:
-      "A verified portfolio of shipped work, a credential anyone can check at shribhuti.com/verify, and career support grounded in demonstrated ability.",
+      "Yes. Mentorship covers scope, implementation, and review, so you develop judgment as well as working software.",
   },
   {
-    question: "Which tracks are covered?",
+    question: "What can I show an employer?",
     answer:
-      "Software Engineering, Data & AI, Cloud & Infrastructure, and Product Design — each built around shipping work rather than watching content.",
+      "A real project you can present and defend, plus a credential with a verification QR that anyone can check on the public verification page.",
   },
   {
-    question: "What does an institution get from a partnership?",
+    question: "How long is the program, and how do I apply?",
     answer:
-      "Industry-grade training that ends in shipped work, verified credentials, and graduates whose capability can be checked at source.",
+      "Duration, cohort dates, eligibility, selection criteria, and current openings are marked NEEDS OWNER CONFIRMATION on this page. You can register your interest through the internship application link without being promised a place.",
   },
 ];
+
+/** Backwards-compatible alias while older documents refer to Education. */
+export const EDUCATION_FAQ = INTERNSHIP_FAQ;
 
 /** `/technology` — the questions enterprises ask before a deployment. */
 export const TECHNOLOGY_FAQ: FaqItem[] = [
@@ -156,7 +159,7 @@ export const COMPANIES_FAQ: FaqItem[] = [
   {
     question: "How many divisions does the group have?",
     answer:
-      "Four — Shribhuti Technologies, Shribhuti Education, Shribhuti Labs, and Shribhuti Ventures — each owning a discipline, all held to one engineering standard.",
+      "Four — Shribhuti Technologies, Shribhuti Internships, Shribhuti Labs, and Shribhuti Ventures — each owning a discipline, all held to one engineering standard.",
   },
   {
     question: "Why does the group exist as a group?",
@@ -183,8 +186,9 @@ export const ABOUT_FAQ: FaqItem[] = [
       "Three words: Technology. Talent. Transformation. Every division, every build, and every hire answers to that spine — if it does not serve one of the three, it does not ship.",
   },
   {
-    question: "When was the group founded?",
-    answer: "2024. The group has operated as four divisions under a single standard since.",
+    question: "How do businesses and students engage differently?",
+    answer:
+      "Businesses start a project for AI software or intelligent automation. Students apply for a virtual internship with real projects and mentorship. Both use the same contact form with the topic preselected.",
   },
   {
     question: "How is one standard applied across four divisions?",

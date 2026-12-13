@@ -43,7 +43,7 @@ describe("Security & Sanitization Suite", () => {
   test("sanitizeUrl allows only safe HTTP/HTTPS/mailto or relative URLs", () => {
     expect(sanitizeUrl("javascript:alert(1)")).toBe("");
     expect(sanitizeUrl("data:text/html,hack")).toBe("");
-    expect(sanitizeUrl("https://shribhuti.com/docs")).toBe("https://shribhuti.com/docs");
+    expect(sanitizeUrl("https://example.com/docs")).toBe("https://example.com/docs");
     expect(sanitizeUrl("/about")).toBe("/about");
   });
 

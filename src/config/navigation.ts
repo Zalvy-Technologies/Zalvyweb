@@ -1,14 +1,7 @@
-import {
-  Building2,
-  Compass,
-  Cpu,
-  FlaskConical,
-  GraduationCap,
-  Rocket,
-  type LucideIcon,
-} from "lucide-react";
+import { Building2, Compass, type LucideIcon } from "lucide-react";
 
 import type { NavGroup, NavItem, NavCta } from "@/types/nav";
+import { DIVISIONS } from "@/data/divisions";
 
 export interface NavMega {
   label: string;
@@ -36,32 +29,12 @@ export const megaNav: NavMega[] = [
     groups: [
       {
         label: "Divisions",
-        items: [
-          {
-            label: "Shribhuti Technologies",
-            href: "/technology",
-            description: "AI systems, enterprise software, and automation.",
-            icon: Cpu,
-          },
-          {
-            label: "Shribhuti Education",
-            href: "/education",
-            description: "Industry-grade talent development and training.",
-            icon: GraduationCap,
-          },
-          {
-            label: "Shribhuti Labs",
-            href: "/labs",
-            description: "Research, invention, and product experiments.",
-            icon: FlaskConical,
-          },
-          {
-            label: "Shribhuti Ventures",
-            href: "/ventures",
-            description: "Founding and backing the group's next companies.",
-            icon: Rocket,
-          },
-        ],
+        items: DIVISIONS.map((division) => ({
+          label: division.name,
+          href: division.href,
+          description: division.headline,
+          icon: division.icon,
+        })),
       },
       {
         label: "Company",
@@ -86,8 +59,8 @@ export const megaNav: NavMega[] = [
 
 /** Top-level paths that appear as simple inline links. */
 export const navRoutes: NavItem[] = [
-  { label: "Capabilities", href: "/technology" },
-  { label: "Talent Programs", href: "/education" },
+  { label: "Technology", href: "/technology" },
+  { label: "Internships", href: "/internships" },
   { label: "Labs", href: "/labs" },
   { label: "Ventures", href: "/ventures" },
   { label: "Insights", href: "/insights" },
@@ -107,23 +80,19 @@ export const footerNav: NavGroup[] = [
       { label: "Our Companies", href: "/companies" },
       { label: "Capabilities", href: "/technology" },
       { label: "Insights", href: "/insights" },
+      { label: "Brand", href: "/brand" },
       { label: "Contact", href: "/contact" },
     ],
   },
   {
     label: "Divisions",
-    items: [
-      { label: "Shribhuti Technologies", href: "/technology" },
-      { label: "Shribhuti Education", href: "/education" },
-      { label: "Shribhuti Labs", href: "/labs" },
-      { label: "Shribhuti Ventures", href: "/ventures" },
-    ],
+    items: DIVISIONS.map((division) => ({ label: division.name, href: division.href })),
   },
   {
     label: "Engage",
     items: [
       { label: "Partner With Us", href: "/contact" },
-      { label: "Talent Programs", href: "/education" },
+      { label: "Apply for an internship", href: "/internships" },
       { label: "Credential Verification", href: "/verify" },
       { label: "Ventures & Investment", href: "/ventures" },
     ],

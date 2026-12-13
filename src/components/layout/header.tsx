@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
@@ -267,16 +266,12 @@ export function Header() {
                       />
                     </button>
 
-                    <AnimatePresence>
-                      {isOpen ? (
-                        <motion.div
+                    {isOpen ? (
+                        <div
                           id={`${id}-panel`}
                           onKeyDown={onPanelKeyDown}
-                          initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                          transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
                           className={cn(
+                            "mega-panel",
                             "absolute top-full left-0 mt-2",
                             "w-[560px] max-w-[calc(100vw-2rem)]",
                             "rounded-2xl",
@@ -328,9 +323,8 @@ export function Header() {
                               </div>
                             ))}
                           </div>
-                        </motion.div>
+                        </div>
                       ) : null}
-                    </AnimatePresence>
                   </div>
                 );
               })}
@@ -419,13 +413,7 @@ export function Header() {
         </div>
       </Container>
 
-      <AnimatePresence>
-        {mobileOpen ? (
-          <MobileDrawer
-            onClose={closeMobile}
-          />
-        ) : null}
-      </AnimatePresence>
+      {mobileOpen ? <MobileDrawer onClose={closeMobile} /> : null}
     </header>
   );
 }
@@ -475,7 +463,7 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
     }
   };
   return (
-    <motion.div
+    <div
       id="shribhuti-mobile-menu"
       ref={dialogRef}
       role="dialog"
@@ -483,11 +471,7 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
       aria-label="Site navigation"
       tabIndex={-1}
       onKeyDown={trapFocus}
-      className="fixed inset-0 z-[var(--z-modal)] lg:hidden"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+      className="mobile-drawer fixed inset-0 z-[var(--z-modal)] lg:hidden"
     >
       <button
         type="button"
@@ -496,12 +480,8 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
         className="absolute inset-0 bg-[rgb(var(--token-canvas)/0.6)] backdrop-blur-sm"
         tabIndex={-1}
       />
-      <motion.div
-        initial={{ x: "100%" }}
-        animate={{ x: 0 }}
-        exit={{ x: "100%" }}
-        transition={{ type: "spring", stiffness: 360, damping: 38, mass: 0.9 }}
-        className="bg-surface border-border absolute top-0 right-0 h-[100dvh] w-[min(22rem,100vw)] border-l shadow-2xl"
+      <div
+        className="mobile-drawer-panel bg-surface border-border absolute top-0 right-0 h-[100dvh] w-[min(22rem,100vw)] border-l shadow-2xl"
       >
         <div className="relative z-10 flex h-[var(--header-h)] items-center justify-between px-4">
           <Logo markOnly />
@@ -512,12 +492,10 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
         <div className="h-[calc(100dvh-var(--header-h))] overflow-y-auto px-3 py-4">
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {megaNav.map((entry, ei) => (
-              <motion.div
+              <div
                 key={entry.href}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.08 + ei * 0.06, duration: 0.4, ease: [0.2, 0, 0, 1] }}
-                className="flex flex-col gap-1"
+                className="mobile-drawer-stagger flex flex-col gap-1"
+                style={{ animationDelay: `${String(80 + ei * 60)}ms` }}
               >
                 <p className="text-overline t-subtle px-3 pt-1 pb-1 tracking-widest uppercase">
                   {entry.label}
@@ -525,11 +503,10 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
                 {entry.groups
                   .flatMap((group) => group.items)
                   .map((item, ii) => (
-                    <motion.div
+                    <div
                       key={item.href}
-                      initial={{ opacity: 0, x: 8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.14 + ei * 0.06 + ii * 0.03, duration: 0.35 }}
+                      className="mobile-drawer-stagger"
+                      style={{ animationDelay: `${String(140 + ei * 60 + ii * 30)}ms` }}
                     >
                       <Link
                         href={item.href}
@@ -550,16 +527,15 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
                           </span>
                         </span>
                       </Link>
-                    </motion.div>
+                    </div>
                   ))}
-              </motion.div>
+              </div>
             ))}
             {navRoutes.map((route, i) => (
-              <motion.div
+              <div
                 key={route.href}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.22 + i * 0.04, duration: 0.35 }}
+                className="mobile-drawer-stagger"
+                style={{ animationDelay: `${String(220 + i * 40)}ms` }}
               >
                 <Link
                   href={route.href}
@@ -573,14 +549,12 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
                 >
                   {route.label}
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </nav>
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.32, duration: 0.4 }}
-            className="mt-6 flex flex-col gap-2 px-3"
+          <div
+            className="mobile-drawer-stagger mt-6 flex flex-col gap-2 px-3"
+            style={{ animationDelay: "320ms" }}
           >
             {navCtas.map((cta) => (
               <Button key={cta.href} asChild variant={cta.variant} size="lg" fullWidth>
@@ -589,9 +563,9 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
                 </Link>
               </Button>
             ))}
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }

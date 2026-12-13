@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site-url";
 
 /**
  * Per-route metadata helpers.
@@ -31,7 +32,7 @@ export function buildPageMetadata({
   indexable = DEFAULT_INDEX,
   ogImage,
 }: PageMetaInput): Metadata {
-  const url = new URL(path, site.url).toString();
+  const url = absoluteUrl(path);
   const image = ogImage ?? site.ogImage;
   return {
     title,

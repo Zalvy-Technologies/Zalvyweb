@@ -99,6 +99,31 @@ describe("POST /api/vitals", () => {
     );
   });
 
+  it("accepts real-user INP without collecting interaction targets or other PII", async () => {
+    const request = new NextRequest("http://localhost:3000/api/vitals", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: "v2",
+        name: "INP",
+        value: 184,
+        rating: "good",
+        delta: 184,
+        page: "/contact",
+        ts: Date.now(),
+      }),
+    });
+    const response = await postVitals(request);
+    expect(response.status).toBe(204);
+    expect(mockedRecord).toHaveBeenCalledWith({
+      type: "web_vital",
+      path: "/contact",
+      name: "INP",
+      value: 184,
+      rating: "good",
+    });
+  });
+
   it("rejects a malformed metric with HTTP 400", async () => {
     const request = new NextRequest("http://localhost:3000/api/vitals", {
       method: "POST",

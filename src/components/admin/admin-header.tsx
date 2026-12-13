@@ -43,7 +43,7 @@ export function AdminHeader() {
             Search admin
           </label>
           <Search
-            className="text-foreground-subtle pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2"
+            className="text-foreground-decorative pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2"
             aria-hidden
           />
           <input
@@ -153,7 +153,7 @@ export function AdminHeader() {
               </span>
               <span className="t-subtle text-[10px]">Super Admin</span>
             </div>
-            <ChevronDown className="text-foreground-subtle h-3.5 w-3.5" aria-hidden />
+            <ChevronDown className="text-foreground-decorative h-3.5 w-3.5" aria-hidden />
           </button>
 
           {showProfileMenu && (

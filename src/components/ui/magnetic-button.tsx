@@ -1,7 +1,6 @@
 "use client";
 
 import { type ReactNode, forwardRef } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
 import { cn } from "@/lib/cn";
 
 export interface MagneticButtonProps {
@@ -12,43 +11,39 @@ export interface MagneticButtonProps {
 }
 
 /**
- * `MagneticButton` — Subtle magnetic pull effect for premium CTAs.
- *
- * Uses Framer Motion spring physics to gently pull the button
- * toward the cursor within a bounded radius. Disabled for reduced motion.
+ * `MagneticButton` — a bounded pointer pull with no animation-library cost.
+ * The effect is decorative only and is inert under reduced motion.
  */
 export const MagneticButton = forwardRef<HTMLDivElement, MagneticButtonProps>(
   function MagneticButton({ children, className, onClick, id }, ref) {
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-
-    const springConfig = { damping: 25, stiffness: 300, mass: 0.5 };
-    const springX = useSpring(x, springConfig);
-    const springY = useSpring(y, springConfig);
-
     return (
-      <motion.div
+      <div
         ref={ref}
         id={id}
-        style={{ x: springX, y: springY }}
-        onMouseMove={(e: React.MouseEvent<HTMLElement>) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const centerX = rect.left + rect.width / 2;
-          const centerY = rect.top + rect.height / 2;
-          const distanceX = e.clientX - centerX;
-          const distanceY = e.clientY - centerY;
-          x.set(distanceX * 0.12);
-          y.set(distanceY * 0.12);
+        onMouseMove={(event) => {
+          if (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            return;
+          }
+          const element = event.currentTarget;
+          const rect = element.getBoundingClientRect();
+          const distanceX = event.clientX - (rect.left + rect.width / 2);
+          const distanceY = event.clientY - (rect.top + rect.height / 2);
+          element.style.transform = `translate(${String(distanceX * 0.12)}px, ${String(distanceY * 0.12)}px)`;
         }}
-        onMouseLeave={() => {
-          x.set(0);
-          y.set(0);
+        onMouseLeave={(event) => {
+          event.currentTarget.style.transform = "translate(0, 0)";
         }}
         onClick={onClick}
-        className={cn("relative inline-flex cursor-pointer items-center justify-center", className)}
+        className={cn(
+          "ease-standard relative inline-flex cursor-pointer items-center justify-center transition-transform duration-150 motion-reduce:transition-none",
+          className,
+        )}
       >
         {children}
-      </motion.div>
+      </div>
     );
   },
 );

@@ -89,7 +89,7 @@ four alone, and never told with a founding myth that cannot be verified.
 - Name: **Manikanta Suryasai Sunkara**
 - Role: Founder
 - Base: India
-- Group founded: 2024
+- Group founding year: **NEEDS OWNER CONFIRMATION** — do not publish a year until confirmed
 
 **`[VERIFY]` fields — required before the founder narrative is published:**
 
@@ -132,7 +132,7 @@ The three-word spine every page must serve:
 | Spine word | Division | Page |
 |---|---|---|
 | Technology | Shribhuti Technologies + Shribhuti Labs | `/technology`, `/labs` |
-| Talent | Shribhuti Education | `/education` |
+| Talent | Shribhuti Internships | `/internships` |
 | Transformation | Shribhuti Ventures | `/ventures`, `/companies` |
 
 Nothing ships that serves no spine word. The spine statement, where it appears in full,
@@ -143,15 +143,14 @@ closes with: *Four divisions. One standard.*
 The narrative is the story in one paragraph, used for meta descriptions, press boilerplate,
 and the top of investor documents:
 
-> Shribhuti Group is a technology-driven business group. Four divisions — Technologies,
-> Education, Labs, and Ventures — work to one engineering standard, building intelligent
-> technology, practical talent, and scalable ventures. The group was refiled from a
-> software studio into a business group in 2024. The direction is fixed: building what
-> comes next.
+> Shribhuti Group is a premium technology and education company. Four divisions —
+> Technologies, Internships, Labs, and Ventures — work to one engineering standard:
+> AI software and intelligent automation for business, and virtual internships with real
+> projects and mentorship for students. The direction is fixed: building what comes next.
 
 Narrative rules: 60–90 words, three sentences plus a closing beat, no adjectives of
 degree (leading, premier, world-class — banned, §2.6), no numbers except the division
-count and the founding year, both of which are structural and checkable.
+count. The founding year is withheld until the owner confirms it.
 
 ---
 
@@ -282,26 +281,25 @@ alternate logo, no secondary mark, and no seasonal variation.
 
 ## 3.2 Logo symbol concepts — the shipped mark
 
-**The serpentine S.** A single stroked path forming an S from two horizontal runs
-joined by two 180° arcs — a continuous line, one colour, no fill.
+**The continuous infinity S.** A single lemniscate path with mirrored loops and a
+shared crossover tangent — a continuous line, one colour, no fill, and no gradient.
 
 Construction, exactly as shipped in `src/components/layout/logo.tsx`:
 
 | Property | Value |
 |---|---|
-| View box | `0 0 40 40` (1:1) |
-| Path | `M30 8 H17 A6 6 0 0 0 17 20 H23 A6 6 0 0 1 23 32 H10` |
-| Stroke width | `3.6` units (9% of view box) |
+| View box | `0 0 120 80` (3:2) |
+| Path | `M60 40C60 15 45 8 32 8C16 8 8 20 8 40C8 60 16 72 32 72C45 72 60 65 60 40C60 15 75 8 88 8C104 8 112 20 112 40C112 60 104 72 88 72C75 72 60 65 60 40Z` |
+| Stroke width | `5` units |
 | Stroke caps | Round |
 | Stroke joins | Round |
 | Fill | None |
-| Gradient | `currentColor` 100% → 55% opacity, diagonal (8,6) → (32,34) |
-| Gradient use | Chrome treatment only, at ≥32px render size |
+| Colour | `currentColor`; champagne `#C9A96E` only as an accent |
 
-Concept rationale, for agency reference: the S is built from horizontal runs (structure,
-layers, strata) turned by arcs (motion, continuity). The line is unbroken — one group,
-one standard. The round caps keep it human at small sizes; the gradient reads as
-machined metal, not as colour.
+Concept rationale: infinity states possibility without a ceiling; the S names Shribhuti.
+The line is unbroken — one group, one standard. The mirrored Bezier loops provide true
+symmetry and optical balance without glow, 3D, or clip art. Source files and usage rules
+are public at `/brand`.
 
 ## 3.3 Lockups
 
@@ -309,10 +307,10 @@ machined metal, not as colour.
 
 | Property | Value |
 |---|---|
-| Mark default render | 30px wide (height equals width) |
+| Mark default render | 30px wide (3:2 view box) |
 | Gap, mark to wordmark | 10px (`gap-2.5`) |
-| Wordmark line 1 | `SHRIBHUTI` — Inter semibold, 15px, tracking `0.055em` |
-| Wordmark line 2 | `GROUP` — Inter medium, 8px, tracking `0.46em`, muted colour |
+| Wordmark line 1 | `SHRIBHUTI` — Instrument Serif, 16px, tracking `0.12em` |
+| Wordmark line 2 | `GROUP` — Inter light, 8px, tracking `0.46em`, muted colour |
 | Gap between wordmark lines | 3px |
 | Baseline behaviour | Line 1 optically aligned to mark centre; line 2 hangs below |
 
@@ -327,11 +325,11 @@ appear inside the parent lockup — divisions are typographic endorsements (§12
 
 ## 3.4 Spacing rules
 
-Define **X = half the mark's rendered width** (at the default 30px render, X = 15px).
+Define **X = the height of one loop**.
 
 - **Clear space:** a minimum of **1X on all four sides** of the complete lockup, kept
   free of type, rules, image edges, and other marks.
-- At sizes below 24px mark width, clear space relaxes to 0.5X but never to zero.
+- The icon must be at least 24px wide; never render below that size.
 - Clear space is measured from the outermost ink of the lockup, not from the SVG box.
 - In page layouts, the lockup additionally sits inside the container gutter — clear
   space is a floor, not a substitute for layout rhythm.
@@ -340,7 +338,7 @@ Define **X = half the mark's rendered width** (at the default 30px render, X = 1
 
 | Application | Minimum mark width | Notes |
 |---|---|---|
-| Screen, mark alone | 16px | Verified legible at 16px; below this use favicon artwork |
+| Screen, mark alone | 24px | Verified legible at 24px; below this do not use the mark |
 | Screen, full lockup | 96px | Wordmark line 2 must render ≥6px |
 | Print, mark alone | 6mm | One-colour reproduction |
 | Print, full lockup | 28mm | Clear space 1X applies |
@@ -918,7 +916,7 @@ signal. Motion: no field shake; error state transitions at 140ms.
 | Z-index | Header `200`, popover `300`, overlay `400`, modal `500` |
 
 Nav contains exactly: **The Group** (mega), **Capabilities** (`/technology`), **Talent
-Programs** (`/education`), **Insights** (`/insights`), **Contact**. Divisions live
+Programs** (`/internships`), **Insights** (`/insights`), **Contact**. Divisions live
 inside the mega as an index — the nav never duplicates what the mega already lists.
 
 ## 6.9 Footers
@@ -1479,7 +1477,7 @@ Each division is a **lockup variant**, built from the parent system:
 | # | Division | Route | Spine word |
 |---|---|---|---|
 | 01 | Shribhuti Technologies | `/technology` | Technology |
-| 02 | Shribhuti Education | `/education` | Talent |
+| 02 | Shribhuti Internships | `/internships` | Talent |
 | 03 | Shribhuti Labs | `/labs` | Technology |
 | 04 | Shribhuti Ventures | `/ventures` | Transformation |
 

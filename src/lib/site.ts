@@ -7,13 +7,11 @@ export const site = {
   legalName: "Shribhuti Group",
   tagline: "Building What Comes Next.",
   description:
-    "Shribhuti Group is a technology-driven business group building intelligent technology, practical talent, and scalable ventures — across Shribhuti Technologies, Education, Labs, and Ventures.",
-  url: "https://shribhuti.com",
+    "Shribhuti Group is a premium technology and education company building AI software and intelligent automation for business, and virtual internships with real projects and mentorship for students.",
   locale: "en_US",
-  themeColor: "#06070b",
-  themeColorLight: "#fafaf9",
+  themeColor: "#0B0B0F",
+  themeColorLight: "#F7F3EA",
   founder: "Manikanta Suryasai Sunkara",
-  founded: 2024,
   contact: {
     email: "hello@shribhuti.com",
     enterprise: "partners@shribhuti.com",

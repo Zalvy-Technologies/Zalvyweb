@@ -36,7 +36,7 @@ export const CAPABILITIES: Capability[] = [
     title: "Workflow Automation",
     outcome:
       "Processes that run from request to resolution across the systems you already own — no rip and replace.",
-    value: "Manual effort removed, error rates near zero.",
+    value: "Manual effort removed, fewer avoidable errors.",
   },
   {
     index: "03",

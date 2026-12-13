@@ -1,3 +1,5 @@
+import { absoluteUrl, SITE_HOST, SITE_URL } from "@/lib/site-url";
+
 export interface EmailTemplateData {
   recipientName?: string;
   companyName?: string;
@@ -64,7 +66,7 @@ function wrapTemplate(content: string, preheader = ""): string {
       <div class="container">
         <div class="card">
           <div class="header">
-            <a href="https://shribhuti.com" class="logo">SHRIBHUTI GROUP</a>
+            <a href="${SITE_URL}" class="logo">SHRIBHUTI GROUP</a>
             <div class="tagline">Building What Comes Next.</div>
           </div>
           <div class="content">
@@ -76,9 +78,9 @@ function wrapTemplate(content: string, preheader = ""): string {
               © ${new Date().getFullYear()} Shribhuti Technologies. All rights reserved.
             </p>
             <div class="footer-links">
-              <a href="https://shribhuti.com">Website</a>
-              <a href="https://shribhuti.com/legal/privacy">Privacy</a>
-              <a href="https://shribhuti.com/legal/terms">Terms</a>
+              <a href="${SITE_URL}">Website</a>
+              <a href="${absoluteUrl("/legal/privacy")}">Privacy</a>
+              <a href="${absoluteUrl("/legal/terms")}">Terms</a>
               <a href="mailto:hello@shribhuti.com">Contact</a>
             </div>
           </div>
@@ -127,7 +129,7 @@ export function offerLetterTemplate(data: EmailTemplateData): string {
     </ol>
     
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.dashboardUrl || "https://app.shribhuti.com/onboarding"}" class="btn">Accept Offer & Begin Onboarding</a>
+      <a href="${data.dashboardUrl || absoluteUrl("/onboarding")}" class="btn">Accept Offer & Begin Onboarding</a>
     </div>
     
     <p class="body" style="font-size: 13px; color: #718096;">This offer expires in 7 days. Questions? Reply to this email — a real engineer will respond.</p>
@@ -205,7 +207,7 @@ export function completionEmailTemplate(data: EmailTemplateData): string {
     </div>
     <div class="detail-row">
       <span class="detail-label">Verification URL</span>
-      <span class="detail-value"><a href="${data.verificationUrl || "https://shribhuti.com/verify"}" style="color: #2563EB;">shribhuti.com/verify</a></span>
+      <span class="detail-value"><a href="${data.verificationUrl || absoluteUrl("/verify")}" style="color: #2563EB;">${SITE_HOST}/verify</a></span>
     </div>
     <div class="detail-row">
       <span class="detail-label">Project Completed</span>
@@ -217,7 +219,7 @@ export function completionEmailTemplate(data: EmailTemplateData): string {
     <p class="body">Your digital certificate carries a verification ID and hash, and any employer can check it at the verification link above. Share that link on LinkedIn, your resume, or with recruiters.</p>
     
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.verificationUrl || "https://shribhuti.com/verify"}" class="btn">View & Share Your Certificate</a>
+      <a href="${data.verificationUrl || absoluteUrl("/verify")}" class="btn">View & Share Your Certificate</a>
     </div>
     
     <p class="body">If you're interested in continuing with us, reply to this email and we'll connect you with the hiring team.</p>
@@ -254,7 +256,7 @@ export function paymentReminderTemplate(data: EmailTemplateData): string {
     <p class="body">Please upload your payment proof (bank screenshot, transaction ID) to the dashboard within 48 hours to avoid delays.</p>
     
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.dashboardUrl || "https://app.shribhuti.com/payments"}" class="btn">Upload Payment Proof</a>
+      <a href="${data.dashboardUrl || absoluteUrl("/payments")}" class="btn">Upload Payment Proof</a>
     </div>
   `;
 
@@ -323,7 +325,7 @@ export function enterpriseLeadNotificationTemplate(data: EmailTemplateData): str
     <div class="code-block">${data.projectDescription || "No message provided"}</div>
     
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.dashboardUrl || "https://app.shribhuti.com/admin/leads"}" class="btn">View in Dashboard</a>
+      <a href="${data.dashboardUrl || absoluteUrl("/admin/leads")}" class="btn">View in Dashboard</a>
     </div>
   `;
 
@@ -357,7 +359,7 @@ export function internshipApplicationNotificationTemplate(data: EmailTemplateDat
     <div class="divider"></div>
     
     <div style="text-align: center; margin: 32px 0;">
-      <a href="${data.dashboardUrl || "https://app.shribhuti.com/admin/applications"}" class="btn">Review Application</a>
+      <a href="${data.dashboardUrl || absoluteUrl("/admin/applications")}" class="btn">Review Application</a>
     </div>
   `;
 

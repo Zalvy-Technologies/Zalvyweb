@@ -129,7 +129,7 @@ function FooterColophon(): ReactNode {
               aria-hidden
               className="bg-accent inline-flex size-1.5 rounded-full shadow-[0_0_8px_0_rgb(var(--token-accent))]"
             />
-            Founded {site.founded} · Built in India
+            AI software · Automation · Virtual internships
           </dd>
           <dd className="inline-flex items-center gap-1.5">
             <span

@@ -50,7 +50,7 @@ export function JsonDiffModal({ isOpen, onClose, title, data }: JsonDiffModalPro
             </button>
             <button
               onClick={onClose}
-              className="rounded-xl p-1.5 text-foreground-subtle transition-colors hover:bg-surface-overlay hover:text-foreground-muted"
+              className="rounded-xl p-1.5 text-foreground-decorative transition-colors hover:bg-surface-overlay hover:text-foreground-muted"
             >
               <X className="h-5 w-5" />
             </button>

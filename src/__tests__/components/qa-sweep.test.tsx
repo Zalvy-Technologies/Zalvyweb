@@ -11,9 +11,9 @@
  *     not match the link's accessible name.
  *  2. `label-content-name-mismatch` on the hero "group plate" link — an
  *     `aria-label` that omitted the plate's visible proof text.
- *  3. `list` / `listitem` on `/education` and `/labs` — a `Reveal` wrapper
+ *  3. `list` / `listitem` on `/internships` and `/labs` — a `Reveal` wrapper
  *     (`<div>`) sat between `<ul>` and its `<li>` children.
- *  4. Run-together read-out text ("Shribhuti GroupEST. 2024", "04 Divisions01
+ *  4. Run-together read-out text ("Shribhuti GroupAI + EDUCATION", "04 Divisions01
  *     Engineering standard") — adjacent spans with no whitespace between them.
  *
  * These are asserted structurally here (DOM shape + text content), because the
@@ -90,6 +90,13 @@ describe("wordmark lockup (Phase 13 F-1)", () => {
   });
 });
 
+describe("hero headline whitespace", () => {
+  it("keeps the two display lines as separate words", () => {
+    render(<Hero />);
+    expect(textOf(screen.getByRole("heading", { level: 1 }))).toBe("Building What Comes Next.");
+  });
+});
+
 describe("hero group plate (Phase 13 F-2/F-4)", () => {
   it("has no aria-label that overrides its visible text", () => {
     render(<Hero />);
@@ -100,7 +107,7 @@ describe("hero group plate (Phase 13 F-2/F-4)", () => {
 
   it("states the destination before the plate's own contents", () => {
     render(<Hero />);
-    expect(textOf(plateLink())).toMatch(/^Our Companies — Shribhuti Group EST\. 2024/);
+    expect(textOf(plateLink())).toMatch(/^Our Companies — Shribhuti Group AI \+ EDUCATION/);
   });
 
   it("separates the proof rows so they do not run together", () => {
@@ -114,8 +121,8 @@ describe("hero group plate (Phase 13 F-2/F-4)", () => {
 
 describe("list structure (Phase 13 F-3)", () => {
   it("keeps every <li> a direct child of its list", async () => {
-    const { default: EducationPage } = await import("@/app/(marketing)/education/page");
-    const { container } = render(<EducationPage />);
+    const { default: InternshipsPage } = await import("@/app/(marketing)/internships/page");
+    const { container } = render(<InternshipsPage />);
     const lists = Array.from(container.querySelectorAll("ul, ol")).filter((ul) =>
       ul.querySelector("li"),
     );

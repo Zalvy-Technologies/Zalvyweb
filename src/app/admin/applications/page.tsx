@@ -29,7 +29,7 @@ const mockApplications: ApplicationRecord[] = [
     status: "INTERVIEWING",
     appliedDate: "2026-07-20",
     coverLetter: "I am passionate about neural architecture search and large language models...",
-    resumeUrl: "https://shribhuti.com/resumes/sarah-j.pdf",
+    resumeUrl: "/resumes/sarah-j.pdf",
   },
   {
     id: "APP-902",
@@ -40,7 +40,7 @@ const mockApplications: ApplicationRecord[] = [
     status: "ACCEPTED",
     appliedDate: "2026-07-18",
     coverLetter: "Ex-Next.js contributor with 3 years of React/TypeScript experience...",
-    resumeUrl: "https://shribhuti.com/resumes/marcus-v.pdf",
+    resumeUrl: "/resumes/marcus-v.pdf",
   },
   {
     id: "APP-903",
@@ -51,7 +51,7 @@ const mockApplications: ApplicationRecord[] = [
     status: "UNDER_REVIEW",
     appliedDate: "2026-07-22",
     coverLetter: "Strong background in Python, C++, and high-frequency order book analytics...",
-    resumeUrl: "https://shribhuti.com/resumes/elena-r.pdf",
+    resumeUrl: "/resumes/elena-r.pdf",
   },
   {
     id: "APP-904",
@@ -62,7 +62,7 @@ const mockApplications: ApplicationRecord[] = [
     status: "SHORTLISTED",
     appliedDate: "2026-07-21",
     coverLetter: "Focused on transformer optimization and GPU kernel acceleration...",
-    resumeUrl: "https://shribhuti.com/resumes/david-c.pdf",
+    resumeUrl: "/resumes/david-c.pdf",
   },
   {
     id: "APP-905",
@@ -73,7 +73,7 @@ const mockApplications: ApplicationRecord[] = [
     status: "APPLIED",
     appliedDate: "2026-07-23",
     coverLetter: "Creating human-centric design systems and glassmorphic micro-interactions...",
-    resumeUrl: "https://shribhuti.com/resumes/aisha-p.pdf",
+    resumeUrl: "/resumes/aisha-p.pdf",
   },
 ];
 

@@ -10,19 +10,20 @@ import {
   graphSchema,
 } from "@/lib/json-ld";
 import { site } from "@/lib/site";
+import { absoluteUrl, SITE_URL } from "@/lib/site-url";
 
 describe("JSON-LD schema generators", () => {
   it("generates correct Organization schema", () => {
     const schema = organizationSchema();
     expect(schema["@type"]).toBe("Organization");
     expect(schema.name).toBe(site.legalName);
-    expect(schema.url).toBe(site.url);
+    expect(schema.url).toBe(SITE_URL);
   });
 
   it("generates correct WebSite schema", () => {
     const schema = websiteSchema();
     expect(schema["@type"]).toBe("WebSite");
-    expect(schema.url).toBe(site.url);
+    expect(schema.url).toBe(SITE_URL);
     expect(schema.publisher).toBeDefined();
   });
 
@@ -62,8 +63,8 @@ describe("JSON-LD schema generators", () => {
       description: "Agents, retrieval, and decision support.",
       serviceType: "AI Systems",
     });
-    expect(schema.url).toBe("https://shribhuti.com/technology#ai-systems");
-    expect(schema["@id"]).toBe("https://shribhuti.com/technology#ai-systems#service");
+    expect(schema.url).toBe(absoluteUrl("/technology#ai-systems"));
+    expect(schema["@id"]).toBe(`${absoluteUrl("/technology#ai-systems")}#service`);
   });
 
   it("generates JobPosting schema for careers", () => {
@@ -84,10 +85,10 @@ describe("JSON-LD schema generators", () => {
       {
         headline: "Capability Compounds",
         description: "Why the group exists as a group.",
-        url: "https://shribhuti.com/insights/capability-compounds",
+        url: absoluteUrl("/insights/capability-compounds"),
         datePublished: "2026-11-18",
         author: { name: "Shribhuti Group", type: "Organization" },
-        image: "https://shribhuti.com/og.png",
+        image: absoluteUrl("/og.png"),
       },
     ]);
     const posts = schema["@graph"] as Record<string, unknown>[];

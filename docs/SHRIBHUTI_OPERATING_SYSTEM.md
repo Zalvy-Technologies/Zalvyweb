@@ -1759,7 +1759,7 @@ from evidence becomes a ceremony.
 | Source of truth | If this document and the systems disagree, the systems win and this document is corrected |
 | Unresolved items | `[VERIFY]` markers — statutory obligations, accountant engagement, legal entity structure — require counsel and are closed with a date recorded here |
 
-**Standing decisions recorded:** division 2 operates as **Shribhuti Education**
+**Standing decisions recorded:** division 2 operates as **Shribhuti Internships**
 (shipped name; the Academy rename is a founder decision noted at the top of this
 document). The proof gate, the banned vocabulary, and the four quality gates carry
 from the brand system into every process here without exception.
