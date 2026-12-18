@@ -7,6 +7,7 @@
  */
 
 import { site } from "@/lib/site";
+import { absoluteUrl, SITE_URL } from "@/lib/site-url";
 
 export function generateOpenApiSpec(): Record<string, unknown> {
   const aiJsonPost = (
@@ -45,13 +46,13 @@ export function generateOpenApiSpec(): Record<string, unknown> {
       description: site.description,
       contact: {
         name: site.legalName,
-        url: site.url,
+        url: SITE_URL,
         email: site.contact.email,
       },
     },
     servers: [
       {
-        url: `${site.url}/api/v1`,
+        url: absoluteUrl("/api/v1"),
         description: "Production API Server (v1)",
       },
     ],

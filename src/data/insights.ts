@@ -49,7 +49,7 @@ export const INSIGHTS: Insight[] = [
       {
         heading: "A loop, not a lineup",
         paragraphs: [
-          "Shribhuti is organized as four divisions that feed each other. Technologies builds production systems. Education develops engineers on those systems. Labs tests what is worth building next. Ventures turns proven capability into independent companies.",
+          "Shribhuti is organized as four divisions that feed each other. Technologies builds production systems. Internships develop engineers on those systems. Labs tests what is worth building next. Ventures turns proven capability into independent companies.",
           "The order matters. Capability created in one division becomes advantage in the next: curricula are written from systems that are actually running, engineers arrive having shipped, and ventures start with infrastructure that already exists rather than a blank repository.",
         ],
       },
@@ -120,7 +120,7 @@ export const INSIGHTS: Insight[] = [
       {
         heading: "How verification works",
         paragraphs: [
-          "Every completion issues a credential bound to a public record. An employer, a college, or a recruiter opens shribhuti.com/verify, enters the credential, and sees the record — no account, no email, no request to the issuing team.",
+          "Every completion issues a credential bound to a public record. An employer, a college, or a recruiter opens the public verification page, enters the credential, and sees the record — no account, no email, no request to the issuing team.",
           "Verification is a property of the system rather than a service someone has to ask for. That distinction is the whole design.",
         ],
       },

@@ -43,7 +43,7 @@ export function AdminHeader() {
             Search admin
           </label>
           <Search
-            className="text-foreground-subtle pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2"
+            className="text-foreground-decorative pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2"
             aria-hidden
           />
           <input
@@ -136,7 +136,9 @@ export function AdminHeader() {
             onClick={() => {
               setShowProfileMenu(!showProfileMenu);
             }}
-            aria-label={showProfileMenu ? "Close profile menu" : "Open profile menu"}
+            /* WCAG 2.5.3: no aria-label — the accessible name must contain the
+             * visible label ("Alex Drake", "Super Admin"); aria-expanded +
+             * aria-controls carry the disclosure semantics instead. */
             aria-expanded={showProfileMenu}
             aria-controls="admin-profile-menu"
             className="hover:bg-surface-overlay flex items-center gap-2.5 rounded-xl p-1.5 transition-colors"
@@ -153,7 +155,7 @@ export function AdminHeader() {
               </span>
               <span className="t-subtle text-[10px]">Super Admin</span>
             </div>
-            <ChevronDown className="text-foreground-subtle h-3.5 w-3.5" aria-hidden />
+            <ChevronDown className="text-foreground-decorative h-3.5 w-3.5" aria-hidden />
           </button>
 
           {showProfileMenu && (

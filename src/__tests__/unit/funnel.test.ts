@@ -73,8 +73,8 @@ describe("funnel — stage routing", () => {
     // Division stages match their prefix, at any depth.
     ["/technology", "enterprise"],
     ["/technology/engagement-model", "enterprise"],
-    ["/education", "education"],
-    ["/education/admissions", "education"],
+    ["/internships", "education"],
+    ["/internships/apply", "education"],
     ["/labs", "partnership"],
     ["/ventures", "ventures"],
     ["/ventures/criteria", "ventures"],
@@ -165,9 +165,14 @@ describe("funnel — source wiring", () => {
     expect(header).toContain("stageForPath(pathname)");
   });
 
-  it("gives the component-default CTAs the group-stage intent", () => {
-    expect(read("components/sections/group-cta.tsx")).toContain("DEFAULT_CONTACT_HREF");
-    expect(read("components/sections/hero.tsx")).toContain("DEFAULT_CONTACT_HREF");
+  it("offers distinct business-project and student-internship paths", () => {
+    for (const file of ["components/sections/group-cta.tsx", "components/sections/hero.tsx"]) {
+      const source = read(file);
+      expect(source).toContain("Start a project");
+      expect(source).toContain("/contact?intent=enterprise");
+      expect(source).toContain("Apply for an internship");
+      expect(source).toContain("/internships");
+    }
   });
 
   it("routes footer conversion links through the stage map", () => {

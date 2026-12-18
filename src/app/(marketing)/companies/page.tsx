@@ -13,78 +13,17 @@ import { Icon } from "@/components/ui/icon";
 import { FAQBlock } from "@/components/sections/faq-block";
 import { GroupCta } from "@/components/sections/group-cta";
 import { COMPANIES_FAQ } from "@/data/faq";
+import { DIVISIONS } from "@/data/divisions";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Our Companies",
   description:
-    "Shribhuti Group operates four divisions under one standard — Technologies, Education, Labs, and Ventures — forming an ecosystem where capability compounds.",
+    "Shribhuti Group operates four divisions under one standard — Technologies, Internships, Labs, and Ventures — forming an ecosystem where capability compounds.",
   path: "/companies",
 });
 
 /** The visible FAQ below and its schema are fed by one array (G10, Phase 11). */
 const companiesFaqJsonLd = faqSchema(COMPANIES_FAQ);
-
-interface DivisionPanel {
-  index: string;
-  name: string;
-  mandate: string;
-  body: string;
-  capabilities: string[];
-  href: string;
-  cta: string;
-}
-
-const DIVISION_PANELS: DivisionPanel[] = [
-  {
-    index: "01",
-    name: "Shribhuti Technologies",
-    mandate: "Engineer the systems the group and its clients depend on.",
-    body: "AI systems, workflow automation, enterprise software, data intelligence, cloud, and integration — presented to enterprises as products with measurable outcomes.",
-    capabilities: [
-      "AI Systems",
-      "Workflow Automation",
-      "Enterprise Software",
-      "Data Intelligence",
-      "Cloud Solutions",
-      "Business Integration",
-    ],
-    href: "/technology",
-    cta: "Explore Technology",
-  },
-  {
-    index: "02",
-    name: "Shribhuti Education",
-    mandate: "Develop talent the industry is ready for.",
-    body: "A project-based development platform where learning ends in shipped work — building portfolios, technical judgment, and career momentum that compounds.",
-    capabilities: [
-      "Project-Based Learning",
-      "Industry Readiness",
-      "Portfolio Building",
-      "Technical Growth",
-      "Career Advancement",
-    ],
-    href: "/education",
-    cta: "Visit Education",
-  },
-  {
-    index: "03",
-    name: "Shribhuti Labs",
-    mandate: "Turn research into product.",
-    body: "The group's exploration arm — prototypes, experiments, and product research where ideas are pressure-tested before they are capitalized.",
-    capabilities: ["Research", "Product Experiments", "Prototyping", "Ideas → Businesses"],
-    href: "/labs",
-    cta: "Visit Labs",
-  },
-  {
-    index: "04",
-    name: "Shribhuti Ventures",
-    mandate: "Found and back the next companies.",
-    body: "Ventures formed from proven group capability — supplied with systems, talent, and capital, while keeping the independence every new company needs.",
-    capabilities: ["Venture Formation", "Capital & Support", "Ecosystem Scaling"],
-    href: "/ventures",
-    cta: "Visit Ventures",
-  },
-];
 
 const COMPOUNDING_LOOP = [
   {
@@ -94,8 +33,8 @@ const COMPOUNDING_LOOP = [
   },
   {
     index: "02",
-    title: "Education develops",
-    body: "Talent is trained on real systems, not curriculum theatre, and enters the industry ready.",
+    title: "Internships develop",
+    body: "Students deliver real projects with mentorship, then present experience that can be verified.",
   },
   {
     index: "03",
@@ -139,12 +78,13 @@ export default function CompaniesPage() {
           </>
         }
         description="Shribhuti Group operates four divisions under a single standard — each owning a discipline, each strengthening the others. Technology, talent, and venture formation compound instead of compete."
+        className="pt-[calc(var(--section-gap)*0.35)] pb-[calc(var(--section-gap)*0.4)] md:pt-[calc(var(--section-gap)*0.45)] md:pb-[calc(var(--section-gap)*0.45)]"
       />
 
       {/* ─── Division panels ─── */}
-      <Section id="divisions" rhythm="default">
+      <Section id="divisions" rhythm="compact">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {DIVISION_PANELS.map((division, i) => (
+          {DIVISIONS.map((division, i) => (
             <Reveal key={division.href} delay={(i % 2) * 90} animation="rise">
               <Link
                 href={division.href}
@@ -160,7 +100,7 @@ export default function CompaniesPage() {
                 />
 
                 <span className="relative flex items-start justify-between gap-4">
-                  <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+                  <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                     {division.index}
                   </span>
                   <span className="border-border-strong text-foreground-muted group-hover:border-accent group-hover:text-foreground inline-flex size-9 items-center justify-center rounded-full border transition-all duration-300">
@@ -186,15 +126,18 @@ export default function CompaniesPage() {
                   {division.body}
                 </span>
 
-                <span className="border-border relative mt-auto flex flex-wrap gap-x-4 gap-y-2 border-t pt-5">
+                <span className="border-border relative mt-auto flex flex-wrap gap-2 border-t pt-5">
                   {division.capabilities.map((capability) => (
-                    <span key={capability} className="t-caption text-foreground-subtle">
+                    <span
+                      key={capability}
+                      className="t-caption text-foreground-muted border-border bg-surface/50 rounded-full border px-3 py-1"
+                    >
                       {capability}
                     </span>
                   ))}
                 </span>
 
-                <span className="text-foreground relative inline-flex items-center gap-2 text-[0.8125rem] font-medium">
+                <span className="text-foreground relative inline-flex items-center gap-2 text-sm font-medium">
                   {division.cta}
                   <Icon
                     icon={ArrowRight}
@@ -223,7 +166,7 @@ export default function CompaniesPage() {
             <Reveal key={step.index} as="li" delay={i * 80} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-3 border-t pt-5">
                 <span className="flex items-center gap-3">
-                  <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+                  <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                     {step.index}
                   </span>
                   <span
@@ -235,7 +178,7 @@ export default function CompaniesPage() {
                       icon={ArrowRight}
                       size="xs"
                       aria-hidden
-                      className="text-foreground-subtle hidden lg:block"
+                      className="text-foreground-decorative hidden lg:block"
                     />
                   ) : null}
                 </span>
@@ -264,7 +207,7 @@ export default function CompaniesPage() {
             <div className="relative grid grid-cols-12 gap-6">
               <div className="col-span-12 lg:col-span-5">
                 <p className="t-overline text-foreground-muted">On the Horizon</p>
-                <h2 className="text-foreground mt-4 text-[1.5rem] font-medium tracking-[-0.02em] md:text-[1.875rem]">
+                <h2 className="text-foreground mt-4 text-2xl font-medium tracking-[-0.02em] md:text-[1.875rem]">
                   The Industrial Platform
                 </h2>
               </div>
@@ -298,7 +241,7 @@ export default function CompaniesPage() {
       <GroupCta
         title="Engage the group."
         description="Enterprise partnership, investment, education, or venture collaboration — every conversation starts in the same place."
-        primaryLabel="Partner With Us"
+        primaryLabel="Start a project"
         primaryHref="/contact?intent=partnership"
         secondaryLabel="Who We Are"
         secondaryHref="/about"

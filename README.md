@@ -1,6 +1,6 @@
 # SHRIBHUTI GROUP
 
-SHRIBHUTI GROUP is a Next.js 16 application for the group's corporate website — institutional pages for the group and its four divisions (Technologies, Education, Labs, Ventures), enterprise lead intake, and AI-assisted career workflows. It exposes versioned REST endpoints, streams AI chat over Server-Sent Events (SSE), and supports either local Ollama or Gemini.
+SHRIBHUTI GROUP is a Next.js 16 application for the group's corporate website — AI software and intelligent automation for business, virtual internships with real projects and mentorship for students, and four data-driven divisions (Technologies, Internships, Labs, Ventures). The infinity identity and usage rules live at `/brand`; internship details that are not confirmed are marked NEEDS OWNER CONFIRMATION. It exposes versioned REST endpoints, streams AI chat over Server-Sent Events (SSE), and supports either local Ollama or Gemini.
 
 The brand strategy behind the site lives in [`docs/SHRIBHUTI_BRAND_STRATEGY.md`](docs/SHRIBHUTI_BRAND_STRATEGY.md).
 The full documentation map is [`docs/INDEX.md`](docs/INDEX.md).
@@ -27,6 +27,24 @@ npm run dev
 ```
 
 Open `http://localhost:3000`. The API specification is available at `GET /api/v1/docs`.
+
+### Canonical deployment origin
+
+`SITE_URL` is the only source for absolute first-party URLs in metadata,
+canonicals, Open Graph, JSON-LD, sitemap, robots, email, and certificates.
+`src/lib/env.ts` validates it when the configuration loads; the build fails on
+a missing or malformed value.
+
+Production reads the non-secret `.env.production` file. To switch from the
+current Vercel origin to `shribhuti.com` (or any other host):
+
+1. Point the new domain at the deployment and confirm HTTPS works.
+2. Change only `SITE_URL` in `.env.production` to the new HTTPS origin, with no
+   path or trailing slash.
+3. Commit and redeploy. Do not edit individual metadata or sitemap files.
+
+For local development, copy `.env.example` to `.env` and set `SITE_URL` to the
+origin you want generated URLs to use. `NEXT_PUBLIC_SITE_URL` is not used.
 
 ### Run the production build locally
 
@@ -63,7 +81,22 @@ npm test
 npm run build
 ```
 
-`npm run test:e2e` (Playwright) exists but is **not** a release gate, and its visual snapshots are stale since Phase 2.
+`npm run test:a11y` runs the full-route Playwright/axe suite: 17 public routes
+in light, dark, and high-contrast themes, after full-page scrolling. It has its
+own CI workflow. `npm run test:e2e` runs the wider Playwright suite.
+
+### Performance and real-user INP
+
+`lighthouserc.json` targets Performance/Accessibility/Best Practices/SEO ≥ 95,
+LCP < 2.0s, TBT < 200ms, and CLS < 0.05. CI performs three runs per audited
+route so assertions use the median rather than one noisy runner sample.
+
+Real-user INP is collected by `web-vitals` through `onINP` and posted to
+`/api/vitals`. The payload contains only a metric ID, name, value, rating,
+route path, and timestamp — no interaction target, form value, or other PII.
+Field INP becomes meaningful only after real visitor traffic reaches a
+production deployment with analytics storage configured. It cannot be claimed
+from Lighthouse lab data.
 
 ## API contract
 

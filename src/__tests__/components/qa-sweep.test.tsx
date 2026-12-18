@@ -11,9 +11,9 @@
  *     not match the link's accessible name.
  *  2. `label-content-name-mismatch` on the hero "group plate" link — an
  *     `aria-label` that omitted the plate's visible proof text.
- *  3. `list` / `listitem` on `/education` and `/labs` — a `Reveal` wrapper
+ *  3. `list` / `listitem` on `/internships` and `/labs` — a `Reveal` wrapper
  *     (`<div>`) sat between `<ul>` and its `<li>` children.
- *  4. Run-together read-out text ("Shribhuti GroupEST. 2024", "04 Divisions01
+ *  4. Run-together read-out text ("Shribhuti GroupAI + EDUCATION", "04 Divisions01
  *     Engineering standard") — adjacent spans with no whitespace between them.
  *
  * These are asserted structurally here (DOM shape + text content), because the
@@ -62,11 +62,11 @@ function textOf(el: Element): string {
   return el.textContent.replace(/\s+/g, " ").trim();
 }
 
-/** The plate is the only `/companies` link with the lookbook-cover geometry. */
-function plateLink(): HTMLAnchorElement {
-  const plate = document.querySelector<HTMLAnchorElement>('a[href="/companies"].aspect-\\[4\\/5\\]');
-  if (!plate) throw new Error("group plate missing");
-  return plate;
+/** The hero keeps one semantic register beneath its decorative brand signature. */
+function proofRegister(): HTMLElement {
+  const register = document.querySelector<HTMLElement>('dl[aria-label="Group facts"]');
+  if (!register) throw new Error("hero proof register missing");
+  return register;
 }
 
 describe("wordmark lockup (Phase 13 F-1)", () => {
@@ -90,32 +90,42 @@ describe("wordmark lockup (Phase 13 F-1)", () => {
   });
 });
 
-describe("hero group plate (Phase 13 F-2/F-4)", () => {
-  it("has no aria-label that overrides its visible text", () => {
+describe("hero headline whitespace", () => {
+  it("keeps the two display lines as separate words", () => {
     render(<Hero />);
-    // An aria-label here would have to repeat every visible token; the name
-    // comes from content instead, prefixed with the destination.
-    expect(plateLink().getAttribute("aria-label")).toBeNull();
+    expect(textOf(screen.getByRole("heading", { level: 1 }))).toBe("Building What Comes Next.");
+  });
+});
+
+describe("hero brand signature and proof register", () => {
+  it("renders the decorative signature with fixed geometry and one draw animation", () => {
+    render(<Hero />);
+    const svg = document.querySelector(".hero-signature svg");
+    expect(svg?.getAttribute("aria-hidden")).toBe("true");
+    expect(svg?.getAttribute("width")).toBe("384");
+    expect(svg?.getAttribute("height")).toBe("256");
+    expect(svg?.querySelector("path")?.getAttribute("class")).toBe("logo-draw");
   });
 
-  it("states the destination before the plate's own contents", () => {
+  it("keeps one readable instance of each proof value", () => {
     render(<Hero />);
-    expect(textOf(plateLink())).toMatch(/^Our Companies — Shribhuti Group EST\. 2024/);
+    expect(proofRegister().querySelectorAll(".hero-proof-stat")).toHaveLength(2);
+    expect(screen.getAllByText("Divisions")).toHaveLength(1);
+    expect(screen.getAllByText("Engineering standard")).toHaveLength(1);
   });
 
-  it("separates the proof rows so they do not run together", () => {
+  it("separates the proof items so they do not run together", () => {
     render(<Hero />);
-    const name = textOf(plateLink());
-    expect(name).toContain("04 Divisions 01 Engineering standard 100% Credentials verifiable");
-    expect(name).not.toContain("Divisions01");
-    expect(name).not.toContain("GroupEST");
+    const name = textOf(proofRegister());
+    expect(name).toContain("Divisions 04 Engineering standard 01");
+    expect(name).not.toContain("Divisions04");
   });
 });
 
 describe("list structure (Phase 13 F-3)", () => {
   it("keeps every <li> a direct child of its list", async () => {
-    const { default: EducationPage } = await import("@/app/(marketing)/education/page");
-    const { container } = render(<EducationPage />);
+    const { default: InternshipsPage } = await import("@/app/(marketing)/internships/page");
+    const { container } = render(<InternshipsPage />);
     const lists = Array.from(container.querySelectorAll("ul, ol")).filter((ul) =>
       ul.querySelector("li"),
     );

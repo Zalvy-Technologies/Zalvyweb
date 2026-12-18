@@ -7,7 +7,7 @@ Shribhuti is an enterprise intelligent talent development and automation platfor
 1. **Production AI Agents**: Autonomous workflow agents, code interpreters, research analysts, and customer support engines.
 2. **Project-Based Talent Development**: Hands-on cohorts building real microservices and AI products.
 3. **Verifiable Credentials**: Credential IDs and verification hashes, checked at `/verify`.
-4. **Enterprise Talent Pipeline**: Direct matching between pre-assessed engineering talent and hiring technology companies.
+4. **Ventures**: New products launched under the same brand and operating standard as the rest of the group.
 
 ## Platform Capabilities
 

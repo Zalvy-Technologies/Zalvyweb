@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
-  <rect width="40" height="40" rx="9" fill="#06070B"/>
-  <path
-    d="M30 8 H17 A6 6 0 0 0 17 20 H23 A6 6 0 0 1 23 32 H10"
-    fill="none"
-    stroke="#E9EBEE"
-    stroke-width="3.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Shribhuti Group favicon</title>
+  <rect width="64" height="64" rx="14" fill="#0B0B0F"/>
+  <g transform="translate(6.4 14.9) scale(0.426667)">
+    <path d="M60 40C60 15 45 8 32 8C16 8 8 20 8 40C8 60 16 72 32 72C45 72 60 65 60 40C60 15 75 8 88 8C104 8 112 20 112 40C112 60 104 72 88 72C75 72 60 65 60 40Z" stroke="#C9A96E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

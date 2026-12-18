@@ -16,7 +16,7 @@ export function EvidenceCard({ study }: { study: CaseStudy }) {
     <article className="border-border bg-surface flex h-full flex-col gap-6 rounded-2xl border p-6 md:p-8">
       <header className="flex flex-col gap-2">
         <span className="t-overline text-foreground-subtle">{study.sector}</span>
-        <h3 className="text-foreground text-[1.25rem] font-medium tracking-[-0.015em] is-balanced">
+        <h3 className="text-foreground text-xl font-medium tracking-[-0.015em] is-balanced">
           {study.client}
         </h3>
       </header>

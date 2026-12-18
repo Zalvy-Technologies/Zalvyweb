@@ -1,6 +1,8 @@
 import { PDFDocument, rgb, StandardFonts, type PDFFont } from "pdf-lib";
 import QRCode from "qrcode";
 
+import { absoluteUrl, SITE_HOST } from "@/lib/site-url";
+
 export interface CertificateData {
   certificateNumber: string;
   recipientName: string;
@@ -379,7 +381,7 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
   y -= 120;
 
   // QR Code section
-  const verificationUrl = `https://shribhuti.com/verify?id=${data.certificateNumber}`;
+  const verificationUrl = absoluteUrl(`/verify?id=${data.certificateNumber}`);
   const qrSize = 100;
   const qrX = PAGE_WIDTH / 2 - qrSize / 2;
 
@@ -445,7 +447,7 @@ export async function generateCertificatePDF(data: CertificateData): Promise<Uin
 
   // Final verification note at bottom
   page.drawText(
-    `Verification: shribhuti.com/verify?id=${data.certificateNumber}  |  Hash: ${data.verificationHash}`,
+    `Verification: ${SITE_HOST}/verify?id=${data.certificateNumber}  |  Hash: ${data.verificationHash}`,
     {
       x: 60,
       y: 35,

@@ -269,6 +269,7 @@ export default function AdminAIPage() {
           </div>
 
           <select
+            aria-label="AI agent"
             value={selectedAgent}
             onChange={(e) => {
               setSelectedAgent(e.target.value as AIAgentId);
@@ -285,6 +286,7 @@ export default function AdminAIPage() {
 
         <form onSubmit={(e) => void handleTestAgent(e)} className="space-y-3">
           <textarea
+            aria-label="Test prompt"
             value={testPrompt}
             onChange={(e) => {
               setTestPrompt(e.target.value);

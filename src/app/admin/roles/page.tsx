@@ -182,6 +182,7 @@ export default function AdminRolesPage() {
                     <td key={key} className="p-3 text-center">
                       <input
                         type="checkbox"
+                        aria-label={`${perm.domain} ${key} permission`}
                         checked={perm[key]}
                         onChange={() => {
                           togglePermission(perm.domain, key);

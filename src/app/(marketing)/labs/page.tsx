@@ -118,10 +118,10 @@ export default function LabsPage() {
           {INQUIRIES.map((item, i) => (
             <Reveal key={item.title} delay={(i % 2) * 80} animation="rise">
               <div className="border-border flex h-full flex-col gap-3.5 border-t pt-6">
-                <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+                <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                   {item.index}
                 </span>
-                <h3 className="text-foreground text-[1.25rem] font-medium tracking-[-0.02em]">
+                <h3 className="text-foreground text-xl font-medium tracking-[-0.02em]">
                   {item.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{item.body}</p>
@@ -144,10 +144,10 @@ export default function LabsPage() {
           {METHOD.map((step, i) => (
             <Reveal key={step.index} as="li" delay={i * 90} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
-                <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+                <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                   {step.index}
                 </span>
-                <h3 className="text-foreground text-[1.25rem] font-medium tracking-[-0.02em]">
+                <h3 className="text-foreground text-xl font-medium tracking-[-0.02em]">
                   {step.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{step.body}</p>
@@ -168,7 +168,7 @@ export default function LabsPage() {
 
       {/* ─── Graduation criteria ─── */}
       <Section id="graduation" rhythm="default">
-        <div className="grid grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-8 lg:gap-12">
           <div className="col-span-12 lg:col-span-5">
             <Reveal animation="fade">
               <span className="t-eyebrow">Ideas That Graduate</span>
@@ -201,7 +201,7 @@ export default function LabsPage() {
                   animation="rise"
                   className="border-border flex items-start gap-4 border-t py-6"
                 >
-                  <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+                  <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                     0{i + 1}
                   </span>
                   <span className="t-body text-foreground-muted leading-relaxed">

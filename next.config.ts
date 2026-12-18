@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { validateEnv } from "./src/lib/env";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -12,7 +13,19 @@ import { fileURLToPath } from "node:url";
  */
 const isVercel = Boolean(process.env.VERCEL);
 
+// Fail the build immediately if SITE_URL or another required environment value
+// is malformed. `.env.production` supplies the non-secret deployment origin.
+validateEnv();
+
 const nextConfig: NextConfig = {
+  // G8: inline the (public, already validated) origin into the client bundle
+  // too. Client modules reachable from "use client" components — e.g.
+  // contact-form → page-primitives → json-ld → site-url — evaluate
+  // validateEnv() at module scope, and `process.env.SITE_URL` is only
+  // replaced client-side for keys exported here. One source (the same
+  // process.env.SITE_URL the server reads), so server and client JSON-LD
+  // always agree; the validateEnv() call above still fails the build first.
+  env: { SITE_URL: process.env.SITE_URL },
   // Produces a minimal self-contained server used by the production Docker image.
   // Disabled on Vercel as Vercel manages its own serverless output tracing.
   output: isVercel ? undefined : "standalone",
@@ -46,6 +59,9 @@ const nextConfig: NextConfig = {
 
   // ─── BUNDLE OPTIMIZATION ───
   experimental: {
+    // Inline the small production CSS payload to remove a render-blocking
+    // request on slow connections. CSP already permits inline styles.
+    inlineCss: true,
     optimizePackageImports: [
       "lucide-react",
       "@radix-ui/react-accordion",
@@ -54,7 +70,6 @@ const nextConfig: NextConfig = {
       "@radix-ui/react-tooltip",
       "@radix-ui/react-switch",
       "@radix-ui/react-label",
-      "motion",
     ],
     webpackBuildWorker: true,
   },
@@ -151,8 +166,10 @@ const nextConfig: NextConfig = {
       { source: "/pricing", destination: "/contact", permanent: true },
       { source: "/pricing/:path*", destination: "/contact", permanent: true },
 
-      { source: "/careers", destination: "/education", permanent: true },
-      { source: "/careers/:path*", destination: "/education", permanent: true },
+      { source: "/careers", destination: "/internships", permanent: true },
+      { source: "/careers/:path*", destination: "/internships", permanent: true },
+      { source: "/education", destination: "/internships", permanent: true },
+      { source: "/education/:path*", destination: "/internships", permanent: true },
 
       { source: "/search", destination: "/", permanent: true },
       { source: "/search/:path*", destination: "/", permanent: true },

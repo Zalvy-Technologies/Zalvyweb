@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { blogSchema } from "@/lib/json-ld";
 import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site-url";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Breadcrumb } from "@/components/layout/page-primitives";
 import { Container } from "@/components/ui/container";
@@ -48,10 +49,10 @@ export default async function InsightPage({ params }: InsightPageProps) {
     {
       headline: post.title,
       description: post.description,
-      url: `${site.url}/insights/${post.slug}`,
+      url: absoluteUrl(`/insights/${post.slug}`),
       datePublished: post.publishedAt,
       author: { name: site.legalName, type: "Organization" },
-      image: `${site.url}${site.ogImage}`,
+      image: absoluteUrl(site.ogImage),
     },
   ]);
 
@@ -91,7 +92,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
           <div className="mt-10 flex flex-col gap-10">
             {post.sections.map((section) => (
               <Reveal key={section.heading} animation="rise" className="flex flex-col gap-4">
-                <h2 className="text-foreground text-[1.375rem] font-medium tracking-[-0.02em] is-balanced md:text-[1.5rem]">
+                <h2 className="text-foreground text-[1.375rem] font-medium tracking-[-0.02em] is-balanced md:text-2xl">
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((paragraph) => (

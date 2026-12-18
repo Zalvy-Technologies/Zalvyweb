@@ -6,11 +6,11 @@
 is a human or vendor action (DNS, a console, a contract), that is stated plainly
 rather than dressed as automation.
 
-> The site has **never been deployed** — no URL was supplied during the V10 build
-> (audit §6.6). Everything in this document is therefore written against the
-> **local standalone build**, which is the source of truth for what ships. The
-> launch-day procedure is the same procedure that was verified 117 times over HTTP
-> and 21 times in a real browser during Phase 13.
+> A production deployment now exists. The public origin is supplied by `SITE_URL`
+> in `.env.production`; the local standalone build remains the deterministic
+> source for engineering verification. The launch-day procedure is the same
+> procedure that was verified 117 times over HTTP during Phase 13, plus the
+> current browser accessibility and performance gates.
 
 ---
 
@@ -53,14 +53,15 @@ The brand is enforced in code, so this section is mostly a sign-off rather than 
 
 ## 2. Domain, DNS, and TLS — BLOCKER
 
-- [ ] **`shribhuti.com` resolves to the deployment.** The canonical origin is
-      hard-coded as `https://shribhuti.com` in `src/lib/site.ts` and used by every
-      canonical URL, Open Graph URL, sitemap entry, and `robots.txt` host.
-      A different domain requires changing that constant and rebuilding — the
-      site does not read its own origin from the request.
+- [ ] **The public domain resolves to the deployment and matches `SITE_URL`.**
+      The canonical origin is the single `SITE_URL` assignment in
+      `.env.production`, validated at build time and used by metadata, canonical
+      URLs, Open Graph, JSON-LD, sitemap, robots, email, and certificates. A
+      different domain requires changing that one value and redeploying — the
+      site does not read its canonical origin from the request.
 - [ ] **`www` and apex agree.** Pick one canonical host and redirect the other
-      permanently. If `www.shribhuti.com` is the public host, set
-      `SITE_URL=https://www.shribhuti.com`; if the apex is, leave it.
+      permanently. Set `SITE_URL` to the chosen HTTPS origin, without a path or
+      trailing slash.
 - [ ] **TLS is issued and valid**, with the intermediate chain served correctly.
       This is not optional — the enforcing CSP contains
       `upgrade-insecure-requests` (`src/proxy.ts`), so a browser loading the site
@@ -86,8 +87,7 @@ The runtime contract lives in `src/lib/env.ts`; `.env.example` is the template.
 
 | Variable | Required | Consequence if missing |
 |---|---|---|
-| `SITE_URL` | yes | Falls back to `https://shribhuti.com`; wrong canonicals if the live host differs |
-| `NEXT_PUBLIC_SITE_URL` | recommended | The public-facing origin; not set means the canonical origin is used everywhere |
+| `SITE_URL` | yes | Build fails; there is no production-domain fallback. Set the public HTTPS origin in `.env.production` |
 | `SESSION_SECRET` | yes | App warns in production; sessions become forgeable. Generate: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"` |
 | `DATABASE_URL` | yes | Leads are not persisted (the API stores a lead only when a database is configured) |
 | `POSTGRES_PASSWORD` | yes | The Compose stack refuses to start without it; the default is for local development only |

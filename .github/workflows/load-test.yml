@@ -13,9 +13,8 @@ on:
           - load
           - spike
       base_url:
-        description: "Base URL to test against"
+        description: "Base URL to test against (defaults to the SITE_URL repository variable)"
         required: false
-        default: "https://shribhuti.com"
 
 jobs:
   load-test:
@@ -33,7 +32,7 @@ jobs:
       - name: Run k6 load test
         run: |
           k6 run \
-            --env BASE_URL="${{ github.event.inputs.base_url }}" \
+            --env BASE_URL="${{ github.event.inputs.base_url || vars.SITE_URL }}" \
             --out json=load-test-results.json \
             load-tests/api-load-test.js
         env:

@@ -46,8 +46,14 @@ export default function AdminSettingsPage() {
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <label className="text-xs font-semibold text-foreground-subtle">Platform Brand Name</label>
+              <label
+                htmlFor="platform-brand-name"
+                className="text-xs font-semibold text-foreground-subtle"
+              >
+                Platform Brand Name
+              </label>
               <input
+                id="platform-brand-name"
                 type="text"
                 value={platformName}
                 onChange={(e) => {
@@ -58,8 +64,14 @@ export default function AdminSettingsPage() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-foreground-subtle">Official Support Email</label>
+              <label
+                htmlFor="support-email"
+                className="text-xs font-semibold text-foreground-subtle"
+              >
+                Official Support Email
+              </label>
               <input
+                id="support-email"
                 type="email"
                 value={supportEmail}
                 onChange={(e) => {
@@ -88,6 +100,7 @@ export default function AdminSettingsPage() {
               </div>
               <input
                 type="range"
+                aria-label="Global API Rate Limit (Requests per minute per IP)"
                 min="30"
                 max="500"
                 step="10"
@@ -116,6 +129,9 @@ export default function AdminSettingsPage() {
 
             <button
               type="button"
+              role="switch"
+              aria-checked={maintenanceMode}
+              aria-label="Maintenance mode"
               onClick={() => {
                 setMaintenanceMode(!maintenanceMode);
               }}

@@ -34,8 +34,11 @@ const socialLinks: SocialLink[] = [
  * SHRIBHUTI GROUP `Footer` — the group's colophon.
  *
  * Four quiet columns (Group · Divisions · Engage · Legal) over a single
- * structural line of legal + provenance. No newsletter grab, no chat bubble,
- * no urgency — institutions end pages the way annual reports end chapters.
+ * structural line of provenance. Every policy destination appears exactly
+ * once — the Legal column owns Privacy, Terms, DPA, plus the canonical
+ * Verify link; the colophon carries no link row at all. No newsletter grab,
+ * no chat bubble, no urgency — institutions end pages the way annual
+ * reports end chapters.
  */
 export function Footer() {
   return (
@@ -129,7 +132,7 @@ function FooterColophon(): ReactNode {
               aria-hidden
               className="bg-accent inline-flex size-1.5 rounded-full shadow-[0_0_8px_0_rgb(var(--token-accent))]"
             />
-            Founded {site.founded} · Built in India
+            AI software · Automation · Virtual internships
           </dd>
           <dd className="inline-flex items-center gap-1.5">
             <span
@@ -139,21 +142,6 @@ function FooterColophon(): ReactNode {
             Technology · Talent · Transformation
           </dd>
         </dl>
-      </div>
-
-      <div className="t-caption t-subtle flex flex-wrap gap-x-5 gap-y-1">
-        <Link href="/legal/privacy" className="hover:text-foreground transition-colors">
-          Privacy
-        </Link>
-        <Link href="/legal/terms" className="hover:text-foreground transition-colors">
-          Terms
-        </Link>
-        <Link href="/legal/dpa" className="hover:text-foreground transition-colors">
-          DPA
-        </Link>
-        <Link href="/verify" className="hover:text-foreground transition-colors">
-          Verification
-        </Link>
       </div>
     </div>
   );

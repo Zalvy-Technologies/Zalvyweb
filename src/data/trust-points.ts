@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { CheckCircle2, GitBranch, Lock, ScrollText } from "lucide-react";
+import { CheckCircle2, GitBranch } from "lucide-react";
 
 /**
  * Cross-pillar proof points — shared in a single band shown on every platform
@@ -14,18 +14,6 @@ export interface TrustPoint {
 }
 
 export const TRUST_POINTS: TrustPoint[] = [
-  {
-    title: "SOC 2 Type II today",
-    description:
-      "Audited across security, availability, and confidentiality. Reports available under MNDA via Trust Center.",
-    icon: Lock,
-  },
-  {
-    title: "HIPAA, on request",
-    description:
-      "BAA available on the Enterprise tier. PHI handling is isolated per workspace, never used to train shared models.",
-    icon: ScrollText,
-  },
   {
     title: "Per-shipment change log",
     description:

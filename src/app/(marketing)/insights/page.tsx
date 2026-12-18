@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { blogSchema } from "@/lib/json-ld";
 import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site-url";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Breadcrumb } from "@/components/layout/page-primitives";
 import { Container } from "@/components/ui/container";
@@ -26,10 +27,10 @@ const insightsJsonLd = blogSchema(
   INSIGHTS.map((post) => ({
     headline: post.title,
     description: post.description,
-    url: `${site.url}/insights/${post.slug}`,
+    url: absoluteUrl(`/insights/${post.slug}`),
     datePublished: post.publishedAt,
     author: { name: site.legalName, type: "Organization" as const },
-    image: `${site.url}${site.ogImage}`,
+    image: absoluteUrl(site.ogImage),
   })),
 );
 
@@ -93,13 +94,13 @@ export default function InsightsPage() {
                   </span>
                 </span>
                 <span className="flex flex-1 flex-col gap-2">
-                  <span className="text-foreground text-[1.375rem] font-medium tracking-[-0.02em] is-balanced md:text-[1.5rem]">
+                  <span className="text-foreground text-[1.375rem] font-medium tracking-[-0.02em] is-balanced md:text-2xl">
                     {post.title}
                   </span>
                   <span className="t-body t-muted max-w-[38rem] leading-relaxed">
                     {post.description}
                   </span>
-                  <span className="text-foreground inline-flex items-center gap-1.5 pt-1 text-[0.8125rem] font-medium">
+                  <span className="text-foreground inline-flex items-center gap-1.5 pt-1 t-caption">
                     Read the essay
                     <Icon
                       icon={ArrowRight}

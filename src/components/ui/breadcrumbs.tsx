@@ -32,7 +32,7 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
           const isLast = index === items.length - 1;
           return (
             <li key={item.href} className="flex items-center gap-2">
-              <ChevronRight className="text-foreground-subtle size-3.5 shrink-0" />
+              <ChevronRight className="text-foreground-decorative size-3.5 shrink-0" />
               {isLast ? (
                 <span aria-current="page" className="text-foreground font-medium">
                   {item.label}

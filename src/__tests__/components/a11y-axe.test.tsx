@@ -31,6 +31,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { ContactForm } from "@/app/(marketing)/contact/contact-form";
+import { ApplicationForm } from "@/app/(marketing)/internships/application-form";
 import { FAQBlock } from "@/components/sections/faq-block";
 import { CONTACT_FAQ } from "@/data/faq";
 
@@ -139,6 +140,11 @@ describe("axe — static surfaces", () => {
 
   it("contact form has no WCAG violations", async () => {
     const { container } = render(<ContactForm />);
+    await expectNoViolations(container);
+  }, 20000);
+
+  it("application form has no WCAG violations", async () => {
+    const { container } = render(<ApplicationForm />);
     await expectNoViolations(container);
   }, 20000);
 

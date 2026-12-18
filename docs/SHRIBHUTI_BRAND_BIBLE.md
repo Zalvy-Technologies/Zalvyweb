@@ -89,7 +89,7 @@ four alone, and never told with a founding myth that cannot be verified.
 - Name: **Manikanta Suryasai Sunkara**
 - Role: Founder
 - Base: India
-- Group founded: 2024
+- Group founding year: **NEEDS OWNER CONFIRMATION** — do not publish a year until confirmed
 
 **`[VERIFY]` fields — required before the founder narrative is published:**
 
@@ -132,7 +132,7 @@ The three-word spine every page must serve:
 | Spine word | Division | Page |
 |---|---|---|
 | Technology | Shribhuti Technologies + Shribhuti Labs | `/technology`, `/labs` |
-| Talent | Shribhuti Education | `/education` |
+| Talent | Shribhuti Internships | `/internships` |
 | Transformation | Shribhuti Ventures | `/ventures`, `/companies` |
 
 Nothing ships that serves no spine word. The spine statement, where it appears in full,
@@ -143,15 +143,14 @@ closes with: *Four divisions. One standard.*
 The narrative is the story in one paragraph, used for meta descriptions, press boilerplate,
 and the top of investor documents:
 
-> Shribhuti Group is a technology-driven business group. Four divisions — Technologies,
-> Education, Labs, and Ventures — work to one engineering standard, building intelligent
-> technology, practical talent, and scalable ventures. The group was refiled from a
-> software studio into a business group in 2024. The direction is fixed: building what
-> comes next.
+> Shribhuti Group is a premium technology and education company. Four divisions —
+> Technologies, Internships, Labs, and Ventures — work to one engineering standard:
+> AI software and intelligent automation for business, and virtual internships with real
+> projects and mentorship for students. The direction is fixed: building what comes next.
 
 Narrative rules: 60–90 words, three sentences plus a closing beat, no adjectives of
 degree (leading, premier, world-class — banned, §2.6), no numbers except the division
-count and the founding year, both of which are structural and checkable.
+count. The founding year is withheld until the owner confirms it.
 
 ---
 
@@ -282,26 +281,25 @@ alternate logo, no secondary mark, and no seasonal variation.
 
 ## 3.2 Logo symbol concepts — the shipped mark
 
-**The serpentine S.** A single stroked path forming an S from two horizontal runs
-joined by two 180° arcs — a continuous line, one colour, no fill.
+**The continuous infinity S.** A single lemniscate path with mirrored loops and a
+shared crossover tangent — a continuous line, one colour, no fill, and no gradient.
 
 Construction, exactly as shipped in `src/components/layout/logo.tsx`:
 
 | Property | Value |
 |---|---|
-| View box | `0 0 40 40` (1:1) |
-| Path | `M30 8 H17 A6 6 0 0 0 17 20 H23 A6 6 0 0 1 23 32 H10` |
-| Stroke width | `3.6` units (9% of view box) |
+| View box | `0 0 120 80` (3:2) |
+| Path | `M60 40C60 15 45 8 32 8C16 8 8 20 8 40C8 60 16 72 32 72C45 72 60 65 60 40C60 15 75 8 88 8C104 8 112 20 112 40C112 60 104 72 88 72C75 72 60 65 60 40Z` |
+| Stroke width | `5` units |
 | Stroke caps | Round |
 | Stroke joins | Round |
 | Fill | None |
-| Gradient | `currentColor` 100% → 55% opacity, diagonal (8,6) → (32,34) |
-| Gradient use | Chrome treatment only, at ≥32px render size |
+| Colour | `currentColor`; champagne `#C9A96E` only as an accent |
 
-Concept rationale, for agency reference: the S is built from horizontal runs (structure,
-layers, strata) turned by arcs (motion, continuity). The line is unbroken — one group,
-one standard. The round caps keep it human at small sizes; the gradient reads as
-machined metal, not as colour.
+Concept rationale: infinity states possibility without a ceiling; the S names Shribhuti.
+The line is unbroken — one group, one standard. The mirrored Bezier loops provide true
+symmetry and optical balance without glow, 3D, or clip art. Source files and usage rules
+are public at `/brand`.
 
 ## 3.3 Lockups
 
@@ -309,15 +307,15 @@ machined metal, not as colour.
 
 | Property | Value |
 |---|---|
-| Mark default render | 30px wide (height equals width) |
+| Mark default render | 30px wide (3:2 view box) |
 | Gap, mark to wordmark | 10px (`gap-2.5`) |
-| Wordmark line 1 | `SHRIBHUTI` — Inter semibold, 15px, tracking `0.055em` |
-| Wordmark line 2 | `GROUP` — Inter medium, 8px, tracking `0.46em`, muted colour |
+| Wordmark line 1 | `SHRIBHUTI` — Instrument Serif, 16px, tracking `0.12em` |
+| Wordmark line 2 | `GROUP` — Inter light, 12px, tracking `0.28em`, muted colour |
 | Gap between wordmark lines | 3px |
 | Baseline behaviour | Line 1 optically aligned to mark centre; line 2 hangs below |
 
 **Mark-only lockup.** The S alone — favicons, app icons, avatars, watermark positions.
-Used whenever the wordmark would render below 10px tall.
+Used wherever the full lockup does not fit.
 
 **Stacked lockup (print only).** Mark centred above `SHRIBHUTI` above `GROUP`, for
 square formats: business cards' reverse, certificate seals, social profile images.
@@ -327,11 +325,12 @@ appear inside the parent lockup — divisions are typographic endorsements (§12
 
 ## 3.4 Spacing rules
 
-Define **X = half the mark's rendered width** (at the default 30px render, X = 15px).
+Define **X = the height of one loop**.
 
 - **Clear space:** a minimum of **1X on all four sides** of the complete lockup, kept
   free of type, rules, image edges, and other marks.
-- At sizes below 24px mark width, clear space relaxes to 0.5X but never to zero.
+- The icon must be at least 16px wide, using the small-size mark (heavier stroke);
+  the standard mark starts at 24px and never renders below it.
 - Clear space is measured from the outermost ink of the lockup, not from the SVG box.
 - In page layouts, the lockup additionally sits inside the container gutter — clear
   space is a floor, not a substitute for layout rhythm.
@@ -340,8 +339,9 @@ Define **X = half the mark's rendered width** (at the default 30px render, X = 1
 
 | Application | Minimum mark width | Notes |
 |---|---|---|
-| Screen, mark alone | 16px | Verified legible at 16px; below this use favicon artwork |
-| Screen, full lockup | 96px | Wordmark line 2 must render ≥6px |
+| Screen, mark alone (standard) | 24px | Verified legible at 24px; below this use the small-size mark |
+| Screen, mark alone (small-size) | 16px | `logo-mark-small.svg`, stroke 12/120; verified legible at 16px |
+| Screen, full lockup | 96px | Wordmark line 2 renders at its 12px floor |
 | Print, mark alone | 6mm | One-colour reproduction |
 | Print, full lockup | 28mm | Clear space 1X applies |
 | Favicon | 16 / 32 / 48px | Mark only, no wordmark |
@@ -535,16 +535,25 @@ with weight — body weight stays 400.
 
 | Element | Spec |
 |---|---|
-| Button default | `0.9375rem` (md) · `0.875rem` (sm) · `0.8125rem` (xs) · `1rem` (lg/xl) |
-| Input | `0.9375rem`, placeholder in `--token-foreground-subtle` |
-| Label | `0.8125rem`, weight 600, `t-subtle`, 6px below-gap |
-| Helper / error | `0.8125rem`, muted (helper) / danger (error) |
-| Nav links | `0.9375rem`, weight 500 |
-| Badge / pill | `0.75rem`, weight 500, tracking 0.04em |
-| Tooltip | `0.8125rem`, weight 500 |
+| Button default | `0.9375rem` (md) · `0.875rem` (sm, xs) · `1rem` (lg, xl) |
+| Input | `1rem` (`t-body-sm`), placeholder in `--token-foreground-subtle` |
+| Label | `0.875rem` (`t-caption`), weight 600, `t-subtle`, 6px below-gap |
+| Helper / error | `0.875rem` (`t-caption`), muted (helper) / danger (error) |
+| Nav links | `0.875rem`, weight 500 |
+| Badge / pill | `0.875rem`, weight 500, tracking snug |
+| Tooltip | `0.875rem`, weight 500 |
 
 UI text never uses the editorial serif. UI text never uses uppercase except badges and
 overlines.
+
+**Size floor.** No brand-facing surface renders text below `0.75rem` (12px): overlines
+and mono indices sit on the floor, everything else above it. Sizes that fall on the
+Tailwind scale use scale utilities (`text-xs`, `text-sm`, …), not arbitrary literals —
+the only approved arbitrary values are the off-scale brand sizes (15px, 17px, 22px,
+25.6px, 26px, 28px, 30px, 32px, 34px) and `em`-relative serif emphasis. Sub-12px sizes exist only in
+the authenticated admin console (dense internal data UI) and never on public routes.
+The floor is enforced by `src/__tests__/unit/typography-floor.test.ts` and verified
+against rendered pages at 1440px and 375px.
 
 ## 4.6 Numbers
 
@@ -915,17 +924,24 @@ signal. Motion: no field shake; error state transitions at 140ms.
 | Mega menu ("The Group") | Two-column **index** — division name, one-line description, hairline rows. No icon tiles |
 | Mobile | Drawer from right; index rows identical to desktop mega; focus trapped; ESC closes |
 | Search | Not in nav (no search surface ships) |
+| Header CTA | `Start a project` → `/contact` carrying the stage intent; on `/internships` it swaps to `Apply for an internship` → `#apply`, the on-page application form (the reader is an applicant there) |
 | Z-index | Header `200`, popover `300`, overlay `400`, modal `500` |
 
-Nav contains exactly: **The Group** (mega), **Capabilities** (`/technology`), **Talent
-Programs** (`/education`), **Insights** (`/insights`), **Contact**. Divisions live
+Nav contains exactly: **The Group** (mega), **Technology** (`/technology`),
+**Internships** (`/internships`), **Labs** (`/labs`), **Ventures** (`/ventures`),
+**Insights** (`/insights`), plus the contextual header CTA above. Divisions live
 inside the mega as an index — the nav never duplicates what the mega already lists.
+
+Engagement CTAs use exactly two labels sitewide — **Start a project** and **Apply
+for an internship** — on the header, in page closers, and in the footer. Explore
+links (`Our Companies`, `Credential Verification`, …) are navigation, not CTAs.
 
 ## 6.9 Footers
 
-Four columns: **Group** (About, Companies, Insights, Contact) · **Divisions**
-(Technologies, Education, Labs, Ventures) · **Connect** (social, email) · **Legal**
-(Privacy, Terms, DPA, Verify).
+Four columns: **Group** (Who We Are, Our Companies, Capabilities, Insights, Brand,
+Contact, Staff login) · **Divisions** (Technologies, Education, Labs, Ventures) · **Engage**
+(Start a project, Apply for an internship, Credential Verification, Ventures &
+Investment) · **Legal** (Privacy, Terms, DPA, Verify).
 
 Specs: top hairline full-bleed; canvas background; columns at `0.9375rem`; column
 titles as overlines (0.75rem, tracked, uppercase, muted); bottom bar carries the
@@ -1479,7 +1495,7 @@ Each division is a **lockup variant**, built from the parent system:
 | # | Division | Route | Spine word |
 |---|---|---|---|
 | 01 | Shribhuti Technologies | `/technology` | Technology |
-| 02 | Shribhuti Education | `/education` | Talent |
+| 02 | Shribhuti Internships | `/internships` | Talent |
 | 03 | Shribhuti Labs | `/labs` | Technology |
 | 04 | Shribhuti Ventures | `/ventures` | Transformation |
 

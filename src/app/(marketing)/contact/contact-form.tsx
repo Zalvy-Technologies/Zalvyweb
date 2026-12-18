@@ -180,7 +180,7 @@ export function ContactForm() {
 
       {/* ─── Channels + form ─── */}
       <Container className="pb-[var(--section-gap)]">
-        <div className="grid grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-8 lg:gap-12">
           {/* Left — direct channels */}
           <div className="col-span-12 lg:col-span-4">
             <Reveal animation="rise">
@@ -203,7 +203,7 @@ export function ContactForm() {
                         icon={ArrowRight}
                         size="xs"
                         aria-hidden
-                        className="text-foreground-subtle -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                        className="text-foreground-decorative -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                       />
                     </Link>
                   </li>
@@ -223,7 +223,7 @@ export function ContactForm() {
                       key={step}
                       className="t-body-sm t-muted flex items-start gap-3 leading-snug"
                     >
-                      <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-widest">
+                      <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-widest">
                         0{i + 1}
                       </span>
                       {step}

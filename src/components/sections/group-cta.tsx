@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 
-import { DEFAULT_CONTACT_HREF } from "@/config/funnel";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
@@ -27,11 +26,11 @@ interface GroupCtaProps {
  */
 export function GroupCta({
   title = "Build with Shribhuti.",
-  description = "Deploying technology, developing talent, or structuring a partnership — start the conversation with the group.",
-  primaryLabel = "Partner With Us",
-  primaryHref = DEFAULT_CONTACT_HREF,
-  secondaryLabel = "Explore Our Companies",
-  secondaryHref = "/companies",
+  description = "Start a project with our technology team, or apply for a virtual internship with real projects and mentorship.",
+  primaryLabel = "Start a project",
+  primaryHref = "/contact?intent=enterprise",
+  secondaryLabel = "Apply for an internship",
+  secondaryHref = "/internships",
 }: GroupCtaProps) {
   return (
     <section aria-labelledby="group-cta-title" className="relative">

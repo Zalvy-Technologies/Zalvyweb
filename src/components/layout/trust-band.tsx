@@ -14,7 +14,7 @@ interface TrustBandProps {
 }
 
 /**
- * `TrustBand` — a four-tile proof strip reused across platform inner pages and
+ * `TrustBand` — a proof strip reused across platform inner pages and
  * the home/pricing/about surfaces where structural proof is needed.
  *
  * Defaults to the cross-pillar Shribhuti trust points so callers who omit the items
@@ -28,7 +28,7 @@ export function TrustBand({
 }: TrustBandProps): ReactNode {
   return (
     <Section id="trust" eyebrow={eyebrow} title={title} description={description} rhythm="default">
-      <ul className="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
         {items.map((item, i) => (
           <Reveal
             key={item.title}

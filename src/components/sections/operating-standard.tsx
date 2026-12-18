@@ -29,10 +29,10 @@ export function OperatingStandard() {
         {ENGAGEMENT.map((phase, i) => (
           <Reveal key={phase.index} as="li" delay={i * 90} animation="rise">
             <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
-              <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+              <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                 {phase.index}
               </span>
-              <h3 className="text-foreground text-[1.25rem] font-medium tracking-[-0.02em]">
+              <h3 className="text-foreground text-xl font-medium tracking-[-0.02em]">
                 {phase.title}
               </h3>
               <p className="t-body-sm t-muted leading-relaxed">{phase.body}</p>
@@ -45,10 +45,10 @@ export function OperatingStandard() {
         {POSTURE.map((item, i) => (
           <Reveal key={item.title} delay={i * 60} animation="fade">
             <div className="flex flex-col gap-2">
-              <h3 className="text-foreground text-[0.9375rem] font-medium tracking-[-0.01em]">
+              <h3 className="text-foreground text-base font-medium tracking-[-0.01em]">
                 {item.title}
               </h3>
-              <p className="t-caption t-muted leading-relaxed">{item.body}</p>
+              <p className="t-body-sm t-muted leading-relaxed">{item.body}</p>
             </div>
           </Reveal>
         ))}
@@ -57,7 +57,7 @@ export function OperatingStandard() {
       <Reveal delay={80} animation="fade">
         <Link
           href="/technology#posture"
-          className="group text-foreground t-body-sm mt-10 inline-flex items-center gap-2 font-medium"
+          className="group text-foreground t-body-sm mt-10 inline-flex min-h-11 items-center gap-2 font-medium"
         >
           See the full operating posture
           <Icon

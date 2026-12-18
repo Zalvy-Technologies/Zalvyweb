@@ -11,6 +11,6 @@ To maximize ATS pass rates and impress senior technical screeners, structure you
    - **Backend & AI**: Node.js, Python, PostgreSQL, Prisma, LLMs, Gemini, Ollama, Vector Databases, RAG.
 4. **Project Highlights**: Include GitHub links, live demo URLs, and architectural highlights for all key projects.
 
-## Shribhuti Resume Analyzer Integration
+## Applying with a strong resume
 
-Upload your resume directly to Shribhuti Copilot (`/admin/ai` or floating widget) to receive instant ATS scoring, keyword extraction, and structural improvement tips.
+Follow these rules before submitting your resume through any Shribhuti application — the same structure that passes an ATS is the structure reviewers read fastest.

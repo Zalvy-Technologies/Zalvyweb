@@ -39,6 +39,6 @@ describe("Button component", () => {
     );
     const btn = screen.getByRole("button", { name: "Secondary Action" });
     expect(btn.className).toContain("custom-class");
-    expect(btn.className).toContain("surface-raised");
+    expect(btn.className).toContain("bg-surface");
   });
 });

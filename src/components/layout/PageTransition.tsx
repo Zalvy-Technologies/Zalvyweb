@@ -1,29 +1,21 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
-import { type ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 
+/**
+ * CSS-only route entrance. The initial server/first-client render has no
+ * animation, so content and LCP never wait for hydration. Subsequent route
+ * changes animate opacity/transform only; reduced motion disables the effect.
+ */
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const reduce = useReducedMotion();
+  const [initialPath] = useState(pathname);
 
-  if (reduce) {
-    return <>{children}</>;
-  }
-
+  if (pathname === initialPath) return <>{children}</>;
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={pathname}
-        initial={{ opacity: 0, y: 8, filter: "blur(6px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        exit={{ opacity: 0, y: -8, filter: "blur(6px)" }}
-        transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
-        style={{ willChange: "opacity, transform, filter" }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <div key={pathname} className="page-transition">
+      {children}
+    </div>
   );
 }

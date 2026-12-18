@@ -13,6 +13,7 @@
  * spec; no vocab terms used without types in the official schema graph.
  */
 import { site } from "@/lib/site";
+import { absoluteUrl, SITE_URL } from "@/lib/site-url";
 
 type Graph = Record<string, unknown>;
 
@@ -21,13 +22,12 @@ export function organizationSchema(): Graph {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": `${site.url}#organization`,
+    "@id": `${SITE_URL}#organization`,
     name: site.legalName,
     alternateName: site.name,
-    url: site.url,
-    logo: `${site.url}${site.ogImage}`,
+    url: SITE_URL,
+    logo: absoluteUrl("/brand/favicon-512.png"),
     description: site.description,
-    foundingDate: String(site.founded),
     email: site.contact.email,
     sameAs: [
       site.social.x,
@@ -61,10 +61,10 @@ export function websiteSchema(): Graph {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${site.url}#website`,
-    url: site.url,
+    "@id": `${SITE_URL}#website`,
+    url: SITE_URL,
     name: site.name,
-    publisher: { "@id": `${site.url}#organization` },
+    publisher: { "@id": `${SITE_URL}#organization` },
     inLanguage: "en",
   };
 }
@@ -78,7 +78,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[]): Graph
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: `${site.url}${item.path}`,
+      item: absoluteUrl(item.path),
     })),
   };
 }
@@ -101,13 +101,13 @@ export function serviceSchema(spec: {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${site.url}${path}#service`,
+    "@id": `${absoluteUrl(path)}#service`,
     name: spec.name,
     description: spec.description,
     serviceType: spec.serviceType,
     areaServed: spec.areaServed ?? "Global",
-    provider: { "@id": `${site.url}#organization` },
-    url: `${site.url}${path}`,
+    provider: { "@id": `${SITE_URL}#organization` },
+    url: absoluteUrl(path),
   };
 }
 
@@ -146,7 +146,7 @@ export function jobPostingSchema(job: {
           "@type": "Place",
           address: { "@type": "PostalAddress", addressLocality: job.location },
         },
-    hiringOrganization: { "@id": `${site.url}#organization` },
+    hiringOrganization: { "@id": `${SITE_URL}#organization` },
     identifier: { "@type": "PropertyValue", name: "Shribhuti Group Careers", value: job.id },
   };
 }
@@ -235,7 +235,7 @@ export function blogSchema(posts: BlogPostSchemaInput[]): Graph {
       datePublished: post.datePublished,
       image: post.image,
       author: { "@type": post.author.type ?? "Person", name: post.author.name },
-      publisher: { "@id": `${site.url}#organization` },
+      publisher: { "@id": `${SITE_URL}#organization` },
     })),
   };
 }

@@ -39,4 +39,5 @@ coverage
 
 test-results/
 playwright-report/
+.lighthouseci/
 .vercel

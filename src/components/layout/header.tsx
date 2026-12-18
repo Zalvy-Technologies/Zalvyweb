@@ -1,11 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
-import { megaNav, navCtas, navRoutes } from "@/config/navigation";
+import { megaNav, navCtasFor, navRoutes } from "@/config/navigation";
 import { stageForPath, withIntent } from "@/config/funnel";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
@@ -220,8 +219,16 @@ export function Header() {
       >
         <div className="flex h-full items-center justify-between gap-4">
           <div className="flex items-center gap-6">
-            <Link href="/" aria-label="SHRIBHUTI GROUP — home" silentFocus>
-              <Logo />
+            <Link href="/" aria-label="SHRIBHUTI GROUP — home" silentFocus className="inline-flex min-h-11 min-w-11 items-center justify-center">
+              {/*
+                * G5.5 density trade: below `sm` the wordmark yields to the
+                * header CTA — the monogram keeps the home affordance, the
+                * link's aria-label keeps the name, and the full lockup
+                * returns at `sm` and up. Both instances stay in the DOM, so
+                * the extracted wordmark text is unchanged.
+                */}
+              <Logo markOnly className="sm:hidden" />
+              <Logo className="hidden sm:inline-flex" />
             </Link>
             <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
               {megaNav.map((entry) => {
@@ -267,16 +274,12 @@ export function Header() {
                       />
                     </button>
 
-                    <AnimatePresence>
-                      {isOpen ? (
-                        <motion.div
+                    {isOpen ? (
+                        <div
                           id={`${id}-panel`}
                           onKeyDown={onPanelKeyDown}
-                          initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                          transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
                           className={cn(
+                            "mega-panel",
                             "absolute top-full left-0 mt-2",
                             "w-[560px] max-w-[calc(100vw-2rem)]",
                             "rounded-2xl",
@@ -289,7 +292,7 @@ export function Header() {
                           <div className="grid grid-cols-1 gap-x-2 gap-y-1 p-3 sm:grid-cols-2">
                             {entry.groups.map((group) => (
                               <div key={group.label} className="p-1">
-                                <p className="text-overline t-subtle px-2 pt-1 pb-2 text-[10px] tracking-widest uppercase">
+                                <p className="text-overline t-subtle px-2 pt-1 pb-2 text-xs tracking-widest uppercase">
                                   {group.label}
                                 </p>
                                 <ul role="none" className="flex flex-col gap-0.5">
@@ -313,10 +316,10 @@ export function Header() {
                                             <item.icon size={16} strokeWidth={1.75} aria-hidden />
                                           </span>
                                           <span className="flex min-w-0 flex-1 flex-col">
-                                            <span className="text-foreground text-[0.875rem] leading-snug font-medium">
+                                            <span className="text-foreground text-sm leading-snug font-medium">
                                               {item.label}
                                             </span>
-                                            <span className="t-muted mt-0.5 text-[0.75rem] leading-snug">
+                                            <span className="t-muted mt-0.5 text-sm leading-snug">
                                               {item.description}
                                             </span>
                                           </span>
@@ -328,9 +331,8 @@ export function Header() {
                               </div>
                             ))}
                           </div>
-                        </motion.div>
+                        </div>
                       ) : null}
-                    </AnimatePresence>
                   </div>
                 );
               })}
@@ -359,19 +361,22 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle className="hidden sm:inline-flex" />
-            {navCtas.map((cta) => {
+            {navCtasFor(pathname).map((cta) => {
               const btn = (
                 <Button
                   key={cta.href}
                   asChild
                   variant={cta.variant}
                   size="sm"
-                  className="hidden md:inline-flex"
+                  /* G7.2: 44px (h-11) through every touch range — mobile and
+                   * tablet — with the compact h-8 only from lg up, where the
+                   * pointer-precise desktop nav takes over. */
+                  className="h-11 lg:h-8"
                 >
                   <Link
                     href={withIntent(cta.href, stage.intent)}
                     aria-current={isCurrentPath(pathname, cta.href) ? "page" : undefined}
-                    external={!cta.href.startsWith("/")}
+                    external={!cta.href.startsWith("/") && !cta.href.startsWith("#")}
                   >
                     {cta.label}
                   </Link>
@@ -387,7 +392,7 @@ export function Header() {
               type="button"
               variant="ghost"
               size="icon-sm"
-              className="sm:hidden"
+              className="size-11 sm:hidden"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="shribhuti-mobile-menu"
@@ -403,7 +408,7 @@ export function Header() {
               type="button"
               variant="ghost"
               size="icon"
-              className="hidden sm:inline-flex lg:hidden"
+              className="hidden size-11 sm:inline-flex lg:hidden"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="shribhuti-mobile-menu"
@@ -419,13 +424,7 @@ export function Header() {
         </div>
       </Container>
 
-      <AnimatePresence>
-        {mobileOpen ? (
-          <MobileDrawer
-            onClose={closeMobile}
-          />
-        ) : null}
-      </AnimatePresence>
+      {mobileOpen ? <MobileDrawer onClose={closeMobile} /> : null}
     </header>
   );
 }
@@ -475,7 +474,7 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
     }
   };
   return (
-    <motion.div
+    <div
       id="shribhuti-mobile-menu"
       ref={dialogRef}
       role="dialog"
@@ -483,11 +482,7 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
       aria-label="Site navigation"
       tabIndex={-1}
       onKeyDown={trapFocus}
-      className="fixed inset-0 z-[var(--z-modal)] lg:hidden"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+      className="mobile-drawer fixed inset-0 z-[var(--z-modal)] lg:hidden"
     >
       <button
         type="button"
@@ -496,28 +491,22 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
         className="absolute inset-0 bg-[rgb(var(--token-canvas)/0.6)] backdrop-blur-sm"
         tabIndex={-1}
       />
-      <motion.div
-        initial={{ x: "100%" }}
-        animate={{ x: 0 }}
-        exit={{ x: "100%" }}
-        transition={{ type: "spring", stiffness: 360, damping: 38, mass: 0.9 }}
-        className="bg-surface border-border absolute top-0 right-0 h-[100dvh] w-[min(22rem,100vw)] border-l shadow-2xl"
+      <div
+        className="mobile-drawer-panel bg-surface border-border absolute top-0 right-0 h-[100dvh] w-[min(22rem,100vw)] border-l shadow-2xl"
       >
         <div className="relative z-10 flex h-[var(--header-h)] items-center justify-between px-4">
           <Logo markOnly />
-          <Button variant="ghost" size="icon-sm" aria-label="Close menu" onClick={onClose}>
+          <Button variant="ghost" size="icon-sm" className="size-11" aria-label="Close menu" onClick={onClose}>
             <Icon icon={X} size="sm" aria-hidden />
           </Button>
         </div>
         <div className="h-[calc(100dvh-var(--header-h))] overflow-y-auto px-3 py-4">
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {megaNav.map((entry, ei) => (
-              <motion.div
+              <div
                 key={entry.href}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.08 + ei * 0.06, duration: 0.4, ease: [0.2, 0, 0, 1] }}
-                className="flex flex-col gap-1"
+                className="mobile-drawer-stagger flex flex-col gap-1"
+                style={{ animationDelay: `${String(80 + ei * 60)}ms` }}
               >
                 <p className="text-overline t-subtle px-3 pt-1 pb-1 tracking-widest uppercase">
                   {entry.label}
@@ -525,11 +514,10 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
                 {entry.groups
                   .flatMap((group) => group.items)
                   .map((item, ii) => (
-                    <motion.div
+                    <div
                       key={item.href}
-                      initial={{ opacity: 0, x: 8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.14 + ei * 0.06 + ii * 0.03, duration: 0.35 }}
+                      className="mobile-drawer-stagger"
+                      style={{ animationDelay: `${String(140 + ei * 60 + ii * 30)}ms` }}
                     >
                       <Link
                         href={item.href}
@@ -545,21 +533,20 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
                         </span>
                         <span className="flex flex-col">
                           <span className="text-foreground text-sm font-medium">{item.label}</span>
-                          <span className="t-muted text-[0.8125rem] leading-snug">
+                          <span className="t-muted text-sm leading-snug">
                             {item.description}
                           </span>
                         </span>
                       </Link>
-                    </motion.div>
+                    </div>
                   ))}
-              </motion.div>
+              </div>
             ))}
             {navRoutes.map((route, i) => (
-              <motion.div
+              <div
                 key={route.href}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.22 + i * 0.04, duration: 0.35 }}
+                className="mobile-drawer-stagger"
+                style={{ animationDelay: `${String(220 + i * 40)}ms` }}
               >
                 <Link
                   href={route.href}
@@ -567,31 +554,29 @@ function MobileDrawer({ onClose }: MobileDrawerProps) {
                   external={route.external}
                   aria-current={isCurrentPath(pathname, route.href) ? "page" : undefined}
                   className={cn(
-                    "text-foreground hover:bg-surface-overlay block rounded-lg px-3 py-2.5 text-sm font-medium",
+                    "text-foreground hover:bg-surface-overlay block min-h-11 rounded-lg px-3 py-2.5 text-sm font-medium",
                     isCurrentPath(pathname, route.href) && "bg-surface-overlay",
                   )}
                 >
                   {route.label}
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </nav>
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.32, duration: 0.4 }}
-            className="mt-6 flex flex-col gap-2 px-3"
+          <div
+            className="mobile-drawer-stagger mt-6 flex flex-col gap-2 px-3"
+            style={{ animationDelay: "320ms" }}
           >
-            {navCtas.map((cta) => (
+            {navCtasFor(pathname).map((cta) => (
               <Button key={cta.href} asChild variant={cta.variant} size="lg" fullWidth>
-                <Link href={withIntent(cta.href, stage.intent)} external={!cta.href.startsWith("/")} onClick={onClose}>
+                <Link href={withIntent(cta.href, stage.intent)} external={!cta.href.startsWith("/") && !cta.href.startsWith("#")} onClick={onClose}>
                   {cta.label}
                 </Link>
               </Button>
             ))}
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }

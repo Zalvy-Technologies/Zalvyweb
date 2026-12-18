@@ -41,7 +41,7 @@ export function MidPageCta({
             <div className="flex max-w-[36rem] flex-col gap-3">
               <h2
                 id="mid-cta-title"
-                className="text-foreground text-[1.5rem] font-medium tracking-[-0.02em] is-balanced md:text-[1.75rem]"
+                className="text-foreground text-2xl font-medium tracking-[-0.02em] is-balanced md:text-[1.75rem]"
               >
                 {title}
               </h2>

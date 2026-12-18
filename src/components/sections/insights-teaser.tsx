@@ -35,7 +35,7 @@ export function InsightsTeaser() {
                 {formatInsightDate(post.publishedAt)}
               </span>
               <span className="flex flex-1 flex-col gap-1.5">
-                <span className="text-foreground text-[1.125rem] font-medium tracking-[-0.015em]">
+                <span className="text-foreground text-lg font-medium tracking-[-0.015em]">
                   {post.title}
                 </span>
                 <span className="t-body-sm t-muted leading-relaxed">{post.description}</span>
@@ -44,7 +44,7 @@ export function InsightsTeaser() {
                 icon={ArrowRight}
                 size="xs"
                 aria-hidden
-                className="text-foreground-subtle hidden shrink-0 transition-transform duration-200 group-hover:translate-x-1 md:block"
+                className="text-foreground-decorative hidden shrink-0 transition-transform duration-200 group-hover:translate-x-1 md:block"
               />
             </Link>
           </Reveal>

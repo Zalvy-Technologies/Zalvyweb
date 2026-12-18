@@ -21,7 +21,7 @@ export function LoginPanel() {
     <div className="flex min-h-[80dvh] items-center justify-center py-24">
       <Container width="narrow">
         <div className="mx-auto flex max-w-sm flex-col items-center gap-8">
-          <Link href="/" aria-label="Shribhuti — home" silentFocus>
+          <Link href="/" aria-label="SHRIBHUTI GROUP — home" silentFocus>
             <Logo />
           </Link>
 
@@ -94,7 +94,7 @@ export function LoginPanel() {
               href="/contact?intent=media"
               className="text-accent hover:text-iris underline underline-offset-2"
             >
-              Talk to us
+              Contact us
             </Link>
             .
           </p>

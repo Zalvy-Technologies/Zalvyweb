@@ -18,7 +18,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = buildPageMetadata({
   title: "Who We Are",
   description:
-    "Shribhuti Group is a technology-driven business group founded in 2024 — building intelligent technology, developing practical talent, and creating scalable ventures.",
+    "Shribhuti Group is a premium technology and education company — building AI software and intelligent automation for business, and virtual internships with real projects and mentorship for students.",
   path: "/about",
 });
 
@@ -72,12 +72,12 @@ export default function AboutPage() {
             <em className="font-serif text-[1.06em] font-normal italic">Transformation.</em>
           </>
         }
-        description="Shribhuti Group is a technology-driven business group — four divisions held to one engineering standard: intelligent systems, practical talent, and ventures designed to scale. We operate with the discipline of an institution and the pace of a product company."
+        description="Shribhuti Group is a premium technology and education company. We build AI software and intelligent automation for business, and virtual internships with real projects and mentorship for students."
         metrics={[
-          { label: "Founded", value: String(site.founded) },
+          { label: "Focus", value: "AI + Education" },
           { label: "Divisions", value: "04" },
           { label: "Standard", value: "One group" },
-          { label: "Origin", value: "India" },
+          { label: "Audiences", value: "Business + students" },
         ]}
       />
 
@@ -91,13 +91,13 @@ export default function AboutPage() {
                 className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
               />
               <p className="t-overline text-foreground-muted">Mission</p>
-              <h2 className="text-foreground text-[1.5rem] font-medium tracking-[-0.02em] md:text-[1.75rem]">
-                Build intelligence and capability that move real industries forward.
+              <h2 className="text-foreground text-2xl font-medium tracking-[-0.02em] md:text-[1.75rem]">
+                Apply intelligence without losing precision.
               </h2>
               <p className="t-body t-muted leading-relaxed">
-                We engineer technology that enterprises depend on, develop people who can run it,
-                and turn both into ventures with global ambition — measured by what works in
-                production, not by what looks good in a deck.
+                We build AI software and intelligent automation for business, and virtual
+                internships with real projects and mentorship for students. Useful systems and
+                verifiable experience matter more than presentation.
               </p>
             </div>
           </Reveal>
@@ -109,13 +109,13 @@ export default function AboutPage() {
                 className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
               />
               <p className="t-overline text-foreground-muted">Vision</p>
-              <h2 className="text-foreground text-[1.5rem] font-medium tracking-[-0.02em] md:text-[1.75rem]">
-                A business group from India, built to global standard.
+              <h2 className="text-foreground text-2xl font-medium tracking-[-0.02em] md:text-[1.75rem]">
+                Intelligence without limits.
               </h2>
               <p className="t-body t-muted leading-relaxed">
-                Shribhuti is being built for the long horizon — a group where each division
-                compounds the strength of the others, and where the ventures of tomorrow inherit the
-                systems and talent of today.
+                Possibility means little without precision. Shribhuti Group is built to expand:
+                new ventures will inherit its engineering discipline, its focus on useful work,
+                and its respect for evidence.
               </p>
             </div>
           </Reveal>
@@ -135,7 +135,7 @@ export default function AboutPage() {
           {PHILOSOPHY.map((item, i) => (
             <Reveal key={item.word} delay={i * 90} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
-                <h3 className="text-foreground font-serif text-[1.5rem] font-normal tracking-[-0.01em] italic">
+                <h3 className="text-foreground font-serif text-2xl font-normal tracking-[-0.01em] italic">
                   {item.word}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{item.body}</p>
@@ -147,7 +147,7 @@ export default function AboutPage() {
 
       {/* ─── Founder ─── */}
       <Section id="founder" eyebrow="Founder" rhythm="default">
-        <div className="grid grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-8 lg:gap-12">
           <div className="col-span-12 lg:col-span-7">
             <Reveal as="h2" animation="rise" className="t-h2 text-foreground is-balanced">
               Founded on a single conviction: capability compounds.
@@ -175,9 +175,9 @@ export default function AboutPage() {
                   aria-hidden
                   className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--token-inset-hi),transparent)]"
                 />
-                <p className="text-foreground font-serif text-[1.25rem] leading-[1.5] italic md:text-[1.375rem]">
-                  “We are building an institution that outlasts any single product — one that keeps
-                  creating capability long after the first system ships.”
+                <p className="text-foreground font-serif text-xl leading-[1.5] italic md:text-[1.375rem]">
+                  Technology for business. Experience for students. New ventures on the same
+                  standard.
                 </p>
                 <div className="border-border mt-7 flex flex-col gap-1 border-t pt-5">
                   <p className="text-foreground t-body-sm font-medium">{site.founder}</p>
@@ -194,13 +194,13 @@ export default function AboutPage() {
       <FAQBlock
         id="questions"
         title="Before you ask who we are."
-        description="The group, its founding, and how one standard runs through four divisions."
+        description="The group, its founding, and how four divisions work as one."
         items={ABOUT_FAQ}
       />
 
       <CtaCard
         title="See what the group is building."
-        description="Four divisions, one standard. Explore the companies that make up Shribhuti Group — or start a conversation with us directly."
+        description="Explore the four divisions that make up Shribhuti Group — or start a conversation with us directly."
         primary={
           <Button asChild variant="primary" size="lg" className="group">
             <Link href="/companies">
@@ -216,7 +216,7 @@ export default function AboutPage() {
         }
         secondary={
           <Button asChild variant="secondary" size="lg">
-            <Link href="/contact?intent=partnership">Partner With Us</Link>
+            <Link href="/contact?intent=partnership">Start a project</Link>
           </Button>
         }
       />

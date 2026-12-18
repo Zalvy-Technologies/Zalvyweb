@@ -40,7 +40,7 @@ export default function PrivacyPage() {
             {site.legalName} (&ldquo;Shribhuti,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
             &ldquo;our&rdquo;) is committed to protecting your privacy. This Privacy Policy explains
             how we collect, use, disclose, and safeguard your information when you visit our website
-            shribhuti.com, use our platform services, or interact with us through other channels.
+            this website, use our platform services, or interact with us through other channels.
           </p>
           <p>
             By using the Shribhuti platform or website, you agree to the collection and use of
@@ -84,10 +84,7 @@ export default function PrivacyPage() {
               Send service-related communications, including account notifications, platform
               updates, and changelog entries.
             </li>
-            <li>
-              Ensure the security, availability, and compliance of our platform &mdash; including
-              SOC 2 Type II audit requirements.
-            </li>
+            <li>Ensure the security and availability of our platform.</li>
             <li>Meet legal obligations, resolve disputes, and enforce our agreements.</li>
           </ul>
 
@@ -107,7 +104,7 @@ export default function PrivacyPage() {
             protect information from unauthorized access, use, alteration, and disclosure. All
             traffic is encrypted via TLS 1.3; stored data is encrypted at rest using AES-256. Access
             to user data is restricted to authorised engineers through access controls and audit
-            logging. External audits be SOC 2 Type II performed annually.
+            logging.
           </p>
 
           <h2 className="t-h3 text-foreground mt-10">6. Your Rights</h2>
@@ -128,8 +125,8 @@ export default function PrivacyPage() {
 
           <h2 className="t-h3 text-foreground mt-10">7. Contact</h2>
           <p>
-            For questions about this Privacy Policy or our data practices, contact {site.legalName},
-            Inc. at:
+            For questions about this Privacy Policy or our data practices, contact {site.legalName}
+            at:
           </p>
           <p>
             {site.contact.email}

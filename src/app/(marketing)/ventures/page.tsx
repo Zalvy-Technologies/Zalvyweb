@@ -99,7 +99,7 @@ export default function VenturesPage() {
 
       {/* ─── Thesis ─── */}
       <Section id="thesis" eyebrow="The Thesis" rhythm="default">
-        <div className="grid grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-8 lg:gap-12">
           <div className="col-span-12 lg:col-span-7">
             <Reveal as="h2" animation="rise" className="t-display-3 text-foreground is-balanced">
               Every company we build starts as something the group already{" "}
@@ -137,10 +137,10 @@ export default function VenturesPage() {
           {FORMATION.map((step, i) => (
             <Reveal key={step.index} as="li" delay={i * 90} animation="rise">
               <div className="border-border-strong flex h-full flex-col gap-4 border-t pt-6">
-                <span className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em]">
+                <span className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em]">
                   {step.index}
                 </span>
-                <h3 className="text-foreground text-[1.25rem] font-medium tracking-[-0.02em]">
+                <h3 className="text-foreground text-xl font-medium tracking-[-0.02em]">
                   {step.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{step.body}</p>
@@ -171,7 +171,7 @@ export default function VenturesPage() {
           {CRITERIA.map((item, i) => (
             <Reveal key={item.title} delay={(i % 2) * 80} animation="rise">
               <div className="border-border flex h-full flex-col gap-3 border-t pt-6">
-                <h3 className="text-foreground text-[1.125rem] font-medium tracking-[-0.015em]">
+                <h3 className="text-foreground text-lg font-medium tracking-[-0.015em]">
                   {item.title}
                 </h3>
                 <p className="t-body-sm t-muted leading-relaxed">{item.body}</p>
@@ -195,7 +195,7 @@ export default function VenturesPage() {
             />
             <div className="relative mx-auto max-w-[46rem] text-center">
               <p className="t-overline text-foreground-muted">The Ecosystem Ahead</p>
-              <p className="text-foreground mt-6 font-serif text-[1.5rem] leading-[1.4] italic md:text-[2rem]">
+              <p className="text-foreground mt-6 font-serif text-2xl leading-[1.4] italic md:text-[2rem]">
                 “The group exists to make the next company unnecessary to start from zero.”
               </p>
               <p className="t-body-lg t-muted mx-auto mt-7 max-w-[38rem] leading-[1.65]">

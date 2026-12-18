@@ -17,13 +17,13 @@ export function Statement() {
     <section id="statement" aria-labelledby="statement-title" className="relative">
       <div aria-hidden className="bg-border absolute inset-x-0 top-0 h-px" />
       <Container className="py-[var(--section-gap)]">
-        <div className="grid grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-8 lg:gap-12">
           <div className="col-span-12 lg:col-span-4">
             <Reveal animation="fade">
               <span className="t-eyebrow">The Group</span>
             </Reveal>
             <Reveal delay={80} animation="fade" className="mt-6 hidden lg:block">
-              <p className="t-num-tabular text-foreground-subtle font-mono text-[0.6875rem] tracking-[0.2em] uppercase">
+              <p className="t-num-tabular text-foreground-subtle font-mono text-xs tracking-[0.2em] uppercase">
                 01 / Positioning
               </p>
               <p className="t-body-sm t-muted mt-4 max-w-[16rem] leading-relaxed">

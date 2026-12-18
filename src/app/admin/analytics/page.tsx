@@ -274,7 +274,7 @@ export default async function AdminAnalyticsPage({ searchParams }: AnalyticsPage
             )}
           </section>
 
-          <p className="text-foreground-subtle text-[0.6875rem] leading-relaxed">
+          <p className="text-foreground-subtle text-[0.75rem] leading-relaxed">
             Source: <code className="font-mono">analytics_events</code> · writer:{" "}
             <code className="font-mono">src/lib/analytics.ts</code> · experiment readout:{" "}
             <code className="font-mono">docs/GROWTH_PLAYBOOK_2026.md §3</code>

@@ -97,7 +97,7 @@ describe("Phase 14 — operational files carry no legacy brand", () => {
 });
 
 describe("Phase 14 — the environment contract is documented", () => {
-  /** Every `process.env.X` the code reads. */
+  /** Every `process.env.<NAME>` the code reads. */
   function envVarsInUse(): string[] {
     const files = [...sourceFiles(), join(ROOT, "next.config.ts")];
     const found = new Set<string>();

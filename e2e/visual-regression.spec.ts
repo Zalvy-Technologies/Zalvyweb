@@ -12,7 +12,8 @@ const PAGES = [
   { path: "/about", name: "about" },
   { path: "/companies", name: "companies" },
   { path: "/technology", name: "technology" },
-  { path: "/education", name: "education" },
+  { path: "/internships", name: "internships" },
+  { path: "/brand", name: "brand" },
   { path: "/labs", name: "labs" },
   { path: "/ventures", name: "ventures" },
   { path: "/contact", name: "contact" },
@@ -21,50 +22,62 @@ const PAGES = [
 
 const SCREENSHOT_OPTIONS = {
   fullPage: true,
-  threshold: 0.1, // 10% pixel difference allowed (particles/aurora drift)
+  threshold: 0.1,
   maxDiffPixels: 1000,
   animations: "disabled",
+  caret: "hide",
+  // Full-page comparisons at 1440/1920px can exceed Playwright's 5s default.
+  timeout: 15_000,
 } as const;
 
+const ELEMENT_SCREENSHOT_OPTIONS = {
+  threshold: 0.1,
+  animations: "disabled",
+  caret: "hide",
+  timeout: 15_000,
+} as const;
+
+// Static pixels, not animation timing: one device scale and reduced motion in
+// every project. The rendered layout/colors are identical; only motion is off.
+test.use({ contextOptions: { reducedMotion: "reduce" }, deviceScaleFactor: 1 });
+test.describe.configure({ retries: 0 });
+
 /**
- * Loads a page and settles lazy-loaded sections (IntersectionObserver-based)
- * so full-page captures don't shift height mid-capture.
- *
- * Homepage uses <LazySection> for 10 below-fold chunks — they only load when
- * scrolled into view. We scroll to the bottom, wait until skeletons are gone,
- * then scroll back to top for the screenshot.
+ * Deterministic full-page capture: suppress the persisted consent notice,
+ * hydrate, load fonts, scroll through every reveal/lazy section in steps,
+ * return to the top, and require all reveal/busy states to have settled.
  */
 async function settlePage(page: Page, path: string) {
-  // Navigate with a generous timeout — CI runners can be slow on first load.
-  await page.goto(path, { waitUntil: "domcontentloaded", timeout: 30000 });
-
-  // Give the page a moment to hydrate before scrolling.
-  await page.waitForTimeout(1000);
-
-  // Scroll to bottom to trigger lazy sections.
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)).catch(() => {});
-
-  // Wait until all LazySection skeletons have been replaced (no aria-busy).
-  // Pages without lazy sections resolve immediately.
-  await page
-    .waitForFunction(() => document.querySelectorAll('[aria-busy="true"]').length === 0, {
-      timeout: 15000,
-    })
-    .catch(() => {});
-
-  await page.waitForTimeout(600);
-
-  // Scroll back to top for the screenshot.
-  await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
-
-  await page.waitForTimeout(400);
-
-  // Allow any reveal animations / fonts to settle. Cap the wait so blog
-  // (which may keep connections open) doesn't stall the suite.
-  await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem("shribhuti-cookie-consent", "essential");
+    } catch {
+      // The test still masks no content if storage is unavailable.
+    }
+  });
+  await page.goto(path, { waitUntil: "networkidle", timeout: 45_000 });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    const pause = () => new Promise((resolve) => setTimeout(resolve, 80));
+    const step = Math.max(window.innerHeight * 0.75, 400);
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await pause();
+    }
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    await pause();
+    window.scrollTo(0, 0);
+  });
+  await page.waitForFunction(
+    () =>
+      document.querySelectorAll('[aria-busy="true"], [data-reveal="pending"], [data-reveal="out"]')
+        .length === 0,
+    undefined,
+    { timeout: 20_000 },
+  );
+  await page.waitForLoadState("networkidle", { timeout: 15_000 });
 }
 
-// Increase the per-test timeout — the 3D canvas pages can be slow in CI.
 test.describe("Visual Regression Tests", () => {
   test.setTimeout(90_000);
 
@@ -86,28 +99,15 @@ test.describe("Visual Regression Tests", () => {
     test("homepage dark theme", async ({ page }) => {
       await page.emulateMedia({ colorScheme: "dark" });
       await settlePage(page, "/");
-      // Theme attribute may not exist in all builds — check gracefully.
-      const theme = await page.locator("html").getAttribute("data-theme");
-      if (theme) {
-        expect(theme).toBe("dark");
-      }
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
       await expect(page).toHaveScreenshot("homepage-dark.png", SCREENSHOT_OPTIONS);
     });
 
     test("homepage light theme", async ({ page }) => {
       await page.emulateMedia({ colorScheme: "light" });
       await settlePage(page, "/");
-      const theme = await page.locator("html").getAttribute("data-theme");
-      if (theme) {
-        expect(theme).toBe("light");
-      }
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
       await expect(page).toHaveScreenshot("homepage-light.png", SCREENSHOT_OPTIONS);
-      // Toggle to dark and capture the toggled state as well.
-      const toggle = page.locator("[data-theme-toggle]");
-      if (await toggle.count()) {
-        await toggle.click();
-        await page.waitForTimeout(400);
-      }
     });
   });
 
@@ -115,48 +115,32 @@ test.describe("Visual Regression Tests", () => {
     test("button variants", async ({ page }) => {
       await settlePage(page, "/");
 
-      // Primary button
-      const primaryBtn = page.locator('a[href="/contact"] >> button').first();
-      if (await primaryBtn.count()) {
-        await expect(primaryBtn).toHaveScreenshot("button-primary.png", {
-          threshold: 0.1,
-          animations: "disabled",
-        });
-      }
+      const primary = page.locator('a[href^="/contact"]').first();
+      await expect(primary).toBeVisible();
+      await expect(primary).toHaveScreenshot("button-primary.png", ELEMENT_SCREENSHOT_OPTIONS);
 
-      // Secondary button
-      const secondaryBtn = page.locator('a[href="/companies"] >> button').first();
-      if (await secondaryBtn.count()) {
-        await expect(secondaryBtn).toHaveScreenshot("button-secondary.png", {
-          threshold: 0.1,
-          animations: "disabled",
-        });
-      }
+      const secondary = page.locator('a[href="/companies"]').first();
+      await expect(secondary).toBeVisible();
+      await expect(secondary).toHaveScreenshot("button-secondary.png", ELEMENT_SCREENSHOT_OPTIONS);
     });
 
-    test("glass card states", async ({ page }) => {
+    test("division card state", async ({ page }) => {
       await settlePage(page, "/companies");
 
-      const cards = page.locator('[class*="glass"]').first();
-      if (await cards.count()) {
-        await expect(cards).toHaveScreenshot("glass-card.png", {
-          threshold: 0.1,
-          animations: "disabled",
-        });
-      }
+      const card = page.locator('#divisions a[href$="technology"]').first();
+      await expect(card).toBeVisible();
+      await expect(card).toHaveScreenshot("glass-card.png", ELEMENT_SCREENSHOT_OPTIONS);
     });
 
     test("hero section", async ({ page }) => {
       await settlePage(page, "/");
-      await page.waitForTimeout(2000); // Wait for aurora animation
 
       const hero = page.locator("section").first();
-      if (await hero.count()) {
-        await expect(hero).toHaveScreenshot("hero-section.png", {
-          threshold: 0.15,
-          animations: "disabled",
-        });
-      }
+      await expect(hero).toBeVisible();
+      await expect(hero).toHaveScreenshot("hero-section.png", {
+        ...ELEMENT_SCREENSHOT_OPTIONS,
+        threshold: 0.15,
+      });
     });
   });
 });

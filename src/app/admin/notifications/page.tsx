@@ -135,8 +135,14 @@ export default function AdminNotificationsPage() {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
-            <label className="text-xs font-semibold text-foreground-subtle">Notification Title</label>
+            <label
+              htmlFor="notif-title"
+              className="text-xs font-semibold text-foreground-subtle"
+            >
+              Notification Title
+            </label>
             <input
+              id="notif-title"
               type="text"
               required
               value={title}
@@ -149,8 +155,14 @@ export default function AdminNotificationsPage() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-foreground-subtle">Target Audience</label>
+            <label
+              htmlFor="notif-target"
+              className="text-xs font-semibold text-foreground-subtle"
+            >
+              Target Audience
+            </label>
             <select
+              id="notif-target"
               value={target}
               onChange={(e) => {
                 setTarget(e.target.value);
@@ -188,8 +200,14 @@ export default function AdminNotificationsPage() {
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-foreground-subtle">Notification Message Body</label>
+          <label
+            htmlFor="notif-message"
+            className="text-xs font-semibold text-foreground-subtle"
+          >
+            Notification Message Body
+          </label>
           <textarea
+            id="notif-message"
             rows={3}
             required
             value={message}

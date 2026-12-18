@@ -28,12 +28,10 @@
   from {
     opacity: 0;
     transform: translateY(calc(var(--motion-translate-y-enter) / 2));
-    filter: blur(var(--motion-blur-enter));
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -71,13 +69,16 @@
 
 @keyframes shribhuti-pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgb(var(--token-accent) / 0.35);
+    transform: scale(1);
+    opacity: 0;
   }
-  70% {
-    box-shadow: 0 0 0 0.75rem rgb(var(--token-accent) / 0);
+  50% {
+    transform: scale(1.25);
+    opacity: 0.35;
   }
   100% {
-    box-shadow: 0 0 0 0 rgb(var(--token-accent) / 0);
+    transform: scale(1.45);
+    opacity: 0;
   }
 }
 
@@ -119,16 +120,6 @@
   }
 }
 
-@keyframes shribhuti-gradient-shift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
 @keyframes shribhuti-caret-blink {
   0%,
   50% {
@@ -150,18 +141,6 @@
   }
   66% {
     transform: translateY(5px) rotate(-1deg);
-  }
-}
-
-@keyframes shribhuti-glow-pulse {
-  0%,
-  100% {
-    opacity: 0.3;
-    filter: blur(40px);
-  }
-  50% {
-    opacity: 0.5;
-    filter: blur(60px);
   }
 }
 
@@ -240,6 +219,52 @@
   }
 }
 
+@keyframes shribhuti-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shribhuti-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shribhuti-drawer-enter {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes shribhuti-logo-draw {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.logo-draw {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: shribhuti-logo-draw 1.6s var(--ease-emphasized) forwards;
+}
+
 /* ─── Reusable animation utility classes — JS-free entry animations ─── */
 .a-fade {
   animation: shribhuti-fade-in var(--duration-base) var(--ease-emphasized) both;
@@ -256,9 +281,6 @@
 .a-float {
   animation: shribhuti-float 6s var(--ease-standard) infinite;
 }
-.a-glow-pulse {
-  animation: shribhuti-glow-pulse 4s var(--ease-standard) infinite;
-}
 .a-slide-up {
   animation: shribhuti-slide-up var(--duration-slow) var(--ease-emphasized) both;
 }
@@ -266,8 +288,52 @@
   animation: shribhuti-slide-down var(--duration-slow) var(--ease-emphasized) both;
 }
 
+/* Pulse ring — an accent ring that expands off the element's edge as a
+ * transformed ::after. (Never box-shadow: animating a shadow repaints the
+ * whole box on every frame; transform/opacity stay on the compositor.) */
+.a-pulse-ring {
+  position: relative;
+}
+.a-pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(var(--token-accent) / 0.35);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: shribhuti-pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Shared chrome transitions — CSS only, with no permanent filter or blur layer. */
+.page-transition {
+  animation: shribhuti-page-enter var(--duration-base) var(--ease-emphasized) both;
+}
+.mega-panel {
+  animation: shribhuti-menu-enter var(--duration-quick) var(--ease-emphasized) both;
+}
+.mobile-drawer {
+  animation: shribhuti-fade-in var(--duration-fast) var(--ease-emphasized) both;
+}
+.mobile-drawer-panel {
+  animation: shribhuti-drawer-enter var(--duration-base) var(--ease-emphasized) both;
+}
+.mobile-drawer-stagger {
+  animation: shribhuti-fade-in var(--duration-base) var(--ease-emphasized) both;
+}
+
+/* Hero parallax — CSS variables are updated by one passive rAF. */
+.hero-content {
+  transform: translate3d(0, var(--hero-content-y, 0px), 0);
+}
+.hero-plate {
+  transform: translate3d(0, var(--hero-plate-y, 0px), 0);
+}
+.hero-atmosphere {
+  opacity: var(--hero-bg-opacity, 1);
+}
+
 /* IntersectionObserver-triggered reveal (see <Reveal/> component). */
-[data-reveal] {
+[data-reveal="out"] {
   opacity: 0;
   will-change: transform, opacity;
 }
@@ -360,19 +426,38 @@
   .a-blur-in,
   .a-scale-in,
   .a-float,
-  .a-glow-pulse,
   .a-slide-up,
   .a-slide-down,
   .a-aurora,
   .a-breathe,
   .a-marquee,
-  .a-skeleton {
+  .a-skeleton,
+  .page-transition,
+  .mega-panel,
+  .mobile-drawer,
+  .mobile-drawer-panel,
+  .mobile-drawer-stagger {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
+  .hero-content,
+  .hero-plate {
+    transform: none !important;
+  }
+  .hero-atmosphere {
+    opacity: 1 !important;
+  }
   [data-reveal] {
     opacity: 1 !important;
     animation: none !important;
+  }
+  .logo-draw {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .a-pulse-ring::after {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }

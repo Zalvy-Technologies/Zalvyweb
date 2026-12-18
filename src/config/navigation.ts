@@ -1,14 +1,7 @@
-import {
-  Building2,
-  Compass,
-  Cpu,
-  FlaskConical,
-  GraduationCap,
-  Rocket,
-  type LucideIcon,
-} from "lucide-react";
+import { Building2, Compass, type LucideIcon } from "lucide-react";
 
 import type { NavGroup, NavItem, NavCta } from "@/types/nav";
+import { DIVISIONS } from "@/data/divisions";
 
 export interface NavMega {
   label: string;
@@ -36,32 +29,12 @@ export const megaNav: NavMega[] = [
     groups: [
       {
         label: "Divisions",
-        items: [
-          {
-            label: "Shribhuti Technologies",
-            href: "/technology",
-            description: "AI systems, enterprise software, and automation.",
-            icon: Cpu,
-          },
-          {
-            label: "Shribhuti Education",
-            href: "/education",
-            description: "Industry-grade talent development and training.",
-            icon: GraduationCap,
-          },
-          {
-            label: "Shribhuti Labs",
-            href: "/labs",
-            description: "Research, invention, and product experiments.",
-            icon: FlaskConical,
-          },
-          {
-            label: "Shribhuti Ventures",
-            href: "/ventures",
-            description: "Founding and backing the group's next companies.",
-            icon: Rocket,
-          },
-        ],
+        items: DIVISIONS.map((division) => ({
+          label: division.name,
+          href: division.href,
+          description: division.headline,
+          icon: division.icon,
+        })),
       },
       {
         label: "Company",
@@ -86,8 +59,8 @@ export const megaNav: NavMega[] = [
 
 /** Top-level paths that appear as simple inline links. */
 export const navRoutes: NavItem[] = [
-  { label: "Capabilities", href: "/technology" },
-  { label: "Talent Programs", href: "/education" },
+  { label: "Technology", href: "/technology" },
+  { label: "Internships", href: "/internships" },
   { label: "Labs", href: "/labs" },
   { label: "Ventures", href: "/ventures" },
   { label: "Insights", href: "/insights" },
@@ -95,8 +68,24 @@ export const navRoutes: NavItem[] = [
 
 /** CTA cluster rendered at the header tail. */
 export const navCtas: NavCta[] = [
-  { label: "Partner With Us", href: "/contact", variant: "primary" },
+  { label: "Start a project", href: "/contact", variant: "primary" },
 ];
+
+/**
+ * Contextual header CTAs (G2). The label set is fixed by brand truth — exactly
+ * two engagement labels exist sitewide — but the header tail follows the
+ * reader: on `/internships` the visitor is an applicant, so the header offers
+ * the application path instead of the group path. Since G5 that path is the
+ * on-page application form (`#apply`), so the header CTA, the hero CTA, and
+ * the page closer all resolve to one destination — the same form the FAQ
+ * points readers to. Every other route keeps the default cluster.
+ */
+export function navCtasFor(pathname: string): NavCta[] {
+  if (pathname === "/internships" || pathname.startsWith("/internships/")) {
+    return [{ label: "Apply for an internship", href: "#apply", variant: "primary" }];
+  }
+  return navCtas;
+}
 
 /** Footer navigation grouped by column. */
 export const footerNav: NavGroup[] = [
@@ -107,23 +96,20 @@ export const footerNav: NavGroup[] = [
       { label: "Our Companies", href: "/companies" },
       { label: "Capabilities", href: "/technology" },
       { label: "Insights", href: "/insights" },
+      { label: "Brand", href: "/brand" },
       { label: "Contact", href: "/contact" },
+      { label: "Staff login", href: "/login" },
     ],
   },
   {
     label: "Divisions",
-    items: [
-      { label: "Shribhuti Technologies", href: "/technology" },
-      { label: "Shribhuti Education", href: "/education" },
-      { label: "Shribhuti Labs", href: "/labs" },
-      { label: "Shribhuti Ventures", href: "/ventures" },
-    ],
+    items: DIVISIONS.map((division) => ({ label: division.name, href: division.href })),
   },
   {
     label: "Engage",
     items: [
-      { label: "Partner With Us", href: "/contact" },
-      { label: "Talent Programs", href: "/education" },
+      { label: "Start a project", href: "/contact" },
+      { label: "Apply for an internship", href: "/internships" },
       { label: "Credential Verification", href: "/verify" },
       { label: "Ventures & Investment", href: "/ventures" },
     ],
@@ -134,6 +120,7 @@ export const footerNav: NavGroup[] = [
       { label: "Privacy Policy", href: "/legal/privacy" },
       { label: "Terms of Service", href: "/legal/terms" },
       { label: "Data Processing (DPA)", href: "/legal/dpa" },
+      { label: "Verify", href: "/verify" },
     ],
   },
 ];

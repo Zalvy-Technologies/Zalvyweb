@@ -1,85 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="markChrome" x1="540" y1="180" x2="660" y2="300" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F5F6F7"/>
-      <stop offset="55%" stop-color="#D6D9DE"/>
-      <stop offset="100%" stop-color="#8E949E"/>
-    </linearGradient>
-    <radialGradient id="galleryLight" cx="50%" cy="0%" r="85%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.07"/>
-      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.015"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="signalEdge" cx="100%" cy="0%" r="55%">
-      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <!-- Deep black canvas -->
-  <rect width="1200" height="630" fill="#06070B"/>
-  <rect width="1200" height="630" fill="url(#galleryLight)"/>
-  <rect width="1200" height="630" fill="url(#signalEdge)"/>
-
-  <!-- Hairline horizon -->
-  <rect x="0" y="120" width="1200" height="1" fill="#FFFFFF" opacity="0.06"/>
-
-  <!-- Monogram — geometric serpentine S -->
-  <g transform="translate(548, 178) scale(2.6)">
-    <path
-      d="M30 8 H17 A6 6 0 0 0 17 20 H23 A6 6 0 0 1 23 32 H10"
-      fill="none"
-      stroke="url(#markChrome)"
-      stroke-width="3.6"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Shribhuti Group — Building What Comes Next.</title>
+  <desc id="desc">Champagne infinity S mark and warm ivory wordmark on an ink-black background.</desc>
+  <rect width="1200" height="630" fill="#0B0B0F"/>
+  <g transform="translate(96 207) scale(2.2)">
+    <path d="M60 40C60 15 45 8 32 8C16 8 8 20 8 40C8 60 16 72 32 72C45 72 60 65 60 40C60 15 75 8 88 8C104 8 112 20 112 40C112 60 104 72 88 72C75 72 60 65 60 40Z" stroke="#C9A96E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-
-  <!-- Wordmark -->
-  <text
-    x="600"
-    y="368"
-    text-anchor="middle"
-    font-family="Inter, 'Helvetica Neue', Arial, sans-serif"
-    font-weight="600"
-    font-size="58"
-    fill="#F0F1F3"
-    letter-spacing="10"
-  >SHRIBHUTI</text>
-
-  <text
-    x="600"
-    y="412"
-    text-anchor="middle"
-    font-family="Inter, 'Helvetica Neue', Arial, sans-serif"
-    font-weight="500"
-    font-size="22"
-    fill="#9CA0A8"
-    letter-spacing="17"
-  >GROUP</text>
-
-  <!-- Tagline -->
-  <text
-    x="600"
-    y="492"
-    text-anchor="middle"
-    font-family="Inter, 'Helvetica Neue', Arial, sans-serif"
-    font-weight="400"
-    font-size="24"
-    fill="#C6CAD1"
-    letter-spacing="0.5"
-  >Building What Comes Next.</text>
-
-  <!-- Domain -->
-  <text
-    x="600"
-    y="548"
-    text-anchor="middle"
-    font-family="Inter, 'Helvetica Neue', Arial, sans-serif"
-    font-weight="500"
-    font-size="16"
-    fill="#6A6F78"
-    letter-spacing="4"
-  >shribhuti.com</text>
+  <text x="430" y="300" fill="#F7F3EA" font-family="Georgia, 'Times New Roman', serif" font-size="58" letter-spacing="8">SHRIBHUTI</text>
+  <text x="434" y="351" fill="#F7F3EA" opacity="0.72" font-family="Arial, sans-serif" font-size="20" letter-spacing="14">GROUP</text>
+  <rect x="96" y="445" width="1008" height="1" fill="#C9A96E" opacity="0.32"/>
+  <text x="96" y="505" fill="#C9A96E" font-family="Arial, sans-serif" font-size="26" letter-spacing="1">Building What Comes Next.</text>
 </svg>

@@ -162,7 +162,7 @@ export default function AdminProjectsPage() {
                   onClick={() => {
                     updateStatus(prj.id, "APPROVED");
                   }}
-                  className="flex-1 rounded-xl bg-success py-1.5 text-xs font-semibold text-foreground transition-colors hover:brightness-105"
+                  className="flex-1 rounded-xl bg-success py-1.5 text-xs font-semibold text-on-accent transition-colors hover:brightness-105"
                 >
                   Approve
                 </button>

@@ -19,7 +19,7 @@ export default function CustomErrorPage({
 
   return (
     <div className="bg-canvas text-foreground flex min-h-screen items-center justify-center p-6 text-center">
-      <div className="surface-raised border-border-strong w-full max-w-md space-y-6 rounded-3xl border p-8">
+      <div className="bg-surface-raised border-border-strong w-full max-w-md space-y-6 rounded-3xl border p-8">
         <div className="bg-danger/10 text-danger mx-auto flex size-16 items-center justify-center rounded-2xl">
           <AlertTriangle className="size-8" />
         </div>
@@ -39,10 +39,10 @@ export default function CustomErrorPage({
         </div>
 
         <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
-          <Button onClick={reset} variant="primary" className="gap-2">
+          <Button onClick={reset} variant="primary" className="h-11 gap-2">
             <RefreshCw className="size-4" /> Try Again
           </Button>
-          <Button asChild variant="secondary" className="gap-2">
+          <Button asChild variant="secondary" className="h-11 gap-2">
             <Link href="/">
               <Home className="size-4" /> Return Home
             </Link>

@@ -209,6 +209,7 @@ export default function AdminCertificatesPage() {
         <div className="flex max-w-xl items-center gap-2">
           <Input
             type="text"
+            aria-label="Verification hash"
             value={verifyInput}
             onChange={(e) => {
               setVerifyInput(e.target.value);

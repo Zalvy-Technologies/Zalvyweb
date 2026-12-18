@@ -1,10 +1,11 @@
 import { type ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
+import { ArrowRight, type LucideIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
 import { JsonLd } from "@/components/ui/json-ld";
+import { Link } from "@/components/ui/link";
 import { Reveal } from "@/components/ui/reveal";
 import { breadcrumbSchema } from "@/lib/json-ld";
 import { cn } from "@/lib/cn";
@@ -20,6 +21,8 @@ interface PageHeroProps {
   actions?: ReactNode;
   /** Optional stat row — a quiet engineering colophon under the hero. */
   metrics?: { label: string; value: string }[];
+  /** Per-route spacing adjustment without changing the shared hero composition. */
+  className?: string;
 }
 
 /**
@@ -35,11 +38,22 @@ interface PageHeroProps {
  * The component is server-safe (no client behavior). Animations are gated by
  * `prefers-reduced-motion` in motion.css. JS reveal is opt-in via <Reveal>.
  */
-export function PageHero({ eyebrow, badge, title, description, actions, metrics }: PageHeroProps) {
+export function PageHero({
+  eyebrow,
+  badge,
+  title,
+  description,
+  actions,
+  metrics,
+  className,
+}: PageHeroProps) {
   return (
     <section
       aria-labelledby="page-hero-title"
-      className="relative overflow-hidden pt-[calc(var(--section-gap)*0.6)] pb-[calc(var(--section-gap)*0.7)] md:pt-[calc(var(--section-gap)*0.8)] md:pb-[calc(var(--section-gap)*0.9)]"
+      className={cn(
+        "relative overflow-hidden pt-[calc(var(--section-gap)*0.6)] pb-[calc(var(--section-gap)*0.7)] md:pt-[calc(var(--section-gap)*0.8)] md:pb-[calc(var(--section-gap)*0.9)]",
+        className,
+      )}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="a-aurora absolute top-[-25%] left-1/2 h-[48rem] w-[48rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--token-accent)/0.16),transparent_70%)] opacity-40 motion-reduce:animate-none" />
@@ -144,7 +158,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
       <JsonLd id={`jsonld-breadcrumb-${items[items.length - 1]?.href ?? "root"}`} data={jsonLd} />
-      <ol className="t-subtle flex flex-wrap items-center gap-2 text-[0.8125rem]">
+      <ol className="t-subtle flex flex-wrap items-center gap-2 text-sm">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
@@ -156,13 +170,15 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
               ) : (
                 <a
                   href={item.href}
-                  className="hover:text-foreground duration-quick transition-colors"
+                  /* G7.2: crumbs read at ~20px tall; the ::after stretches the
+                   * hit area to 44px without moving a pixel of the layout. */
+                  className="hover:text-foreground relative duration-quick transition-colors after:absolute after:-inset-3 after:content-['']"
                 >
                   {item.label}
                 </a>
               )}
               {!last ? (
-                <span aria-hidden className="text-foreground-subtle/50">
+                <span aria-hidden className="text-foreground-decorative/50">
                   /
                 </span>
               ) : null}
@@ -175,7 +191,12 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
 }
 
 interface FeatureGridProps {
-  items: { title: string; description: string; icon: LucideIcon }[];
+  items: {
+    title: string;
+    description: string;
+    icon: LucideIcon;
+    action?: { label: string; href: string };
+  }[];
   columns?: 2 | 3;
 }
 
@@ -199,6 +220,20 @@ export function FeatureGrid({ items, columns = 3 }: FeatureGridProps) {
             </span>
             <h3 className="t-h4 text-foreground is-balanced">{item.title}</h3>
             <p className="t-body-sm t-muted leading-snug">{item.description}</p>
+            {item.action ? (
+              <Link
+                href={item.action.href}
+                className="group/link text-foreground mt-auto inline-flex items-center gap-2 pt-3 text-sm font-medium"
+              >
+                {item.action.label}
+                <Icon
+                  icon={ArrowRight}
+                  size="xs"
+                  aria-hidden
+                  className="transition-transform duration-200 group-hover/link:translate-x-0.5 motion-reduce:group-hover/link:translate-x-0"
+                />
+              </Link>
+            ) : null}
           </div>
         </Reveal>
       ))}

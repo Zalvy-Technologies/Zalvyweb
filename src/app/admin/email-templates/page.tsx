@@ -17,9 +17,9 @@ const templates: EmailTemplate[] = [
     name: "Welcome Email",
     subject: "Welcome to Shribhuti Platform, {{first_name}}!",
     htmlContent: `<div style="font-family: Arial, sans-serif; padding: 20px; background-color: #0f172a; color: #ffffff;">
-  <h1 style="color: #6366f1;">Welcome to Shribhuti, {{first_name}}!</h1>
+  <h1 style="color: #818cf8;">Welcome to Shribhuti, {{first_name}}!</h1>
   <p>We are excited to help you launch your software & AI career.</p>
-  <p><a href="{{login_link}}" style="background: #6366f1; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 8px;">Explore Internships</a></p>
+  <p><a href="{{login_link}}" style="background: #4f46e5; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 8px;">Explore Internships</a></p>
 </div>`,
     variables: ["{{first_name}}", "{{login_link}}", "{{user_email}}"],
   },
@@ -40,7 +40,7 @@ const templates: EmailTemplate[] = [
     htmlContent: `<div style="font-family: Arial, sans-serif; padding: 20px; background-color: #0f172a; color: #ffffff;">
   <h2 style="color: #10b981;">Congratulations {{first_name}}!</h2>
   <p>Your verified digital certificate #{{cert_number}} has been issued.</p>
-  <p><a href="{{cert_url}}" style="background: #10b981; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 8px;">View Credential</a></p>
+  <p><a href="{{cert_url}}" style="background: #047857; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 8px;">View Credential</a></p>
 </div>`,
     variables: ["{{first_name}}", "{{cert_number}}", "{{cert_url}}"],
   },
@@ -125,8 +125,14 @@ export default function AdminEmailTemplatesPage() {
         <div className="space-y-4 rounded-2xl border border-border bg-surface p-6 shadow-sm lg:col-span-3">
           <div className="flex items-center justify-between border-b border-border pb-4">
             <div className="max-w-md flex-1">
-              <label className="text-xs font-semibold text-foreground-subtle">Email Subject Line</label>
+              <label
+                htmlFor="email-subject"
+                className="text-xs font-semibold text-foreground-subtle"
+              >
+                Email Subject Line
+              </label>
               <input
+                id="email-subject"
                 type="text"
                 value={subject}
                 onChange={(e) => {

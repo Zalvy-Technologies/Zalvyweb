@@ -244,7 +244,7 @@ async function run() {
     csrfToken,
     body: {
       "csp-report": {
-        "document-uri": "https://shribhuti.com",
+        "document-uri": "https://example.com",
         "violated-directive": "script-src",
         "blocked-uri": "https://evil.com/bad.js",
       },

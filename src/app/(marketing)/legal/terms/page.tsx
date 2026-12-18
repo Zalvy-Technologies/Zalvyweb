@@ -47,8 +47,8 @@ export default function TermsPage() {
           <p>
             {site.legalName} provides a platform for AI agents, enterprise automation, AI chatbots,
             model inference, custom software engineering, and developer tools. Services are accessed
-            via a web application, SDKs, and APIs. Specific capacity, features, and support level
-            depend on your chosen subscription plan.
+            through the web application and its APIs. Specific capacity, features, and support level
+            are set out in your order form.
           </p>
 
           <h2 className="t-h3 text-foreground mt-10">3. User Obligations</h2>
@@ -70,8 +70,8 @@ export default function TermsPage() {
           <h2 className="t-h3 text-foreground mt-10">4. Intellectual Property Rights</h2>
           <h3 className="t-h4 text-foreground mt-6">4.1 Shribhuti IP</h3>
           <p>
-            The Shribhuti platform, SDKs, documentation, website, design system, branding, and all
-            associated intellectual property are owned by {site.legalName}, Inc. and protected by
+            The Shribhuti platform, documentation, website, design system, branding, and all
+            associated intellectual property are owned by {site.legalName} and protected by
             copyright, trademark, and other applicable intellectual property laws. You may not
             reproduce, distribute, modify, or create derivative works of Shribhuti&apos;s
             intellectual property without express written permission, except as permitted through
@@ -89,8 +89,7 @@ export default function TermsPage() {
           <p>
             Pricing, billing frequency, and payment terms are specified in your subscription
             agreement or order form. Unless otherwise agreed in writing, fees are billed in advance
-            on a monthly or annual basis. Annual subscriptions receive a 17% discount on the
-            equivalent monthly rate. All fees are non-cancellable and non-refundable except as
+            on a monthly or annual basis. All fees are non-cancellable and non-refundable except as
             explicitly stated in your service order or where required by law.
           </p>
           <p>

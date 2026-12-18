@@ -29,7 +29,9 @@ const server = spawn(process.execPath, [join(standalone, "server.js")], {
   stdio: "inherit",
   env: {
     ...process.env,
-    HOSTNAME: process.env.HOSTNAME || "0.0.0.0",
+    // Do not inherit the host/container name: CI and Docker set HOSTNAME to a
+    // machine identifier, which binds the server away from loopback.
+    HOSTNAME: process.env.E2E_HOSTNAME || "0.0.0.0",
     PORT: process.env.PORT || "3000",
   },
 });

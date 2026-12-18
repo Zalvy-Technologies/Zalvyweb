@@ -32,7 +32,7 @@ const buttonVariants = cva(
           "before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/12 before:to-transparent before:opacity-0 before:transition-opacity before:duration-200 hover:before:opacity-100",
         ].join(" "),
         secondary: [
-          "text-foreground surface-raised bg-surface",
+          "text-foreground bg-surface",
           "border-border-strong border",
           "hover:bg-surface-overlay hover:border-border-strong",
           "shadow-sm hover:shadow-md",
@@ -60,8 +60,8 @@ const buttonVariants = cva(
         ].join(" "),
       },
       size: {
-        xs: "h-7 rounded-md px-2.5 text-[0.8125rem]",
-        sm: "h-8 rounded-md px-3.5 text-[0.875rem]",
+        xs: "h-7 rounded-md px-2.5 text-sm",
+        sm: "h-8 rounded-md px-3.5 text-sm",
         md: "h-10 rounded-md px-5 text-[0.9375rem]",
         lg: "h-12 rounded-lg px-6 text-base",
         xl: "h-14 rounded-xl px-8 text-base",
@@ -129,7 +129,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   const classes = cn(
     buttonVariants({ variant, size, fullWidth }),
-    pulse && "a-pulse-ring [animation:shribhuti-pulse-ring_1.8s_cubic-bezier(0.4,0,0.6,1)_infinite]",
+    pulse && "a-pulse-ring",
     className,
   );
 

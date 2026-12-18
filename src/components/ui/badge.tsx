@@ -1,4 +1,4 @@
-﻿import { type HTMLAttributes, forwardRef } from "react";
+import { type HTMLAttributes, forwardRef } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/cn";
@@ -8,7 +8,7 @@ const badgeVariants = cva(
     "inline-flex items-center gap-1.5",
     "rounded-pill",
     "h-6 px-2.5",
-    "text-[0.8125rem] leading-none font-medium",
+    "text-sm leading-none font-medium",
     "border",
     "tracking-snug whitespace-nowrap",
     "duration-quick ease-standard transition-colors",
@@ -37,9 +37,9 @@ const badgeVariants = cva(
         ].join(" "),
       },
       size: {
-        sm: "h-5 px-2 text-[0.6875rem]",
+        sm: "h-6 px-2.5 text-xs",
         md: "h-6 px-2.5",
-        lg: "h-7 px-3 text-[0.875rem]",
+        lg: "h-7 px-3 text-sm",
       },
     },
     defaultVariants: {

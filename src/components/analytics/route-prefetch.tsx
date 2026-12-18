@@ -1,31 +1,31 @@
 "use client";
 
 /**
- * SHRIBHUTI — Route Prefetch Warmer.
+ * SHRIBHUTI — navigation-intent prefetcher.
  *
- * On idle, prefetches the highest-traffic routes so subsequent navigations
- * feel instant. Uses `requestIdleCallback` to avoid interfering with
- * initial paint or interactivity metrics.
- *
- * Mount once in the root layout alongside `<WebVitalsReporter />`.
- *
- * @module components/analytics/route-prefetch
+ * Prefetches only when a visitor hovers or focuses a likely next route. Unlike
+ * the former idle timer, this never downloads three documents during the
+ * initial Lighthouse/user-interaction window. Next's own viewport prefetching
+ * remains in place.
  */
-
 import { useEffect } from "react";
 import { prefetchRoute, PREFETCH_ROUTES } from "@/lib/performance";
 
 export function RoutePrefetch() {
   useEffect(() => {
-    // Delay prefetching until the page is fully idle.
-    const timer = setTimeout(() => {
-      for (const route of PREFETCH_ROUTES) {
-        prefetchRoute(route);
-      }
-    }, 3000);
+    const onIntent = (event: Event) => {
+      if (!(event.target instanceof Element)) return;
+      const anchor = event.target.closest<HTMLAnchorElement>("a[href^='/']");
+      const href = anchor?.getAttribute("href");
+      const route = PREFETCH_ROUTES.find((candidate) => candidate === href);
+      if (route) prefetchRoute(route);
+    };
 
+    document.addEventListener("pointerover", onIntent, { passive: true });
+    document.addEventListener("focusin", onIntent, { passive: true });
     return () => {
-      clearTimeout(timer);
+      document.removeEventListener("pointerover", onIntent);
+      document.removeEventListener("focusin", onIntent);
     };
   }, []);
 

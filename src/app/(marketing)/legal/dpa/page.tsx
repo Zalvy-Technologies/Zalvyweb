@@ -117,29 +117,32 @@ export default function DpaPage() {
           </div>
 
           <h2 className="t-h3 text-foreground mt-10">3. Subprocessors</h2>
-          <p>Shribhuti engages the following subprocessors to operate the platform:</p>
+          <p>
+            Shribhuti engages the following processors to operate platform features, depending on
+            deployment configuration:
+          </p>
           <ul className="space-y-1">
             <li>
-              <strong>Amazon Web Services (AWS)</strong> — Cloud infrastructure and compute. Region:
-              US West (Oregon, N. California).
+              <strong>Google</strong> — Gemini model inference for AI features, where configured.
             </li>
             <li>
-              <strong>Anthropic</strong> — LLM inference serving for agent and chatbot workloads
-              (BYOK available on Enterprise).
+              <strong>Ollama</strong> — self-hosted model inference, where the deployment runs a
+              local Ollama endpoint.
             </li>
             <li>
-              <strong>OpenAI</strong> — LLM inference serving for agent and evaluation workloads
-              (BYOK available on Enterprise).
+              <strong>Resend</strong> — transactional email delivery for application notices and
+              account messages.
             </li>
             <li>
-              <strong>Datadog</strong> — Observability and infrastructure monitoring.
+              <strong>Upstash</strong> — Redis-backed rate limiting and caching.
             </li>
           </ul>
           <p>
-            A current list of subprocessors is maintained and available to Enterprise customers via
-            the Shribhuti Trust Center. We notify customers of any intended addition or replacement
-            of subprocessors at least 30 days before the change takes effect. Customers have the
-            right to object to new subprocessors on reasonable grounds related to data protection.
+            A current list of subprocessors is maintained with this Agreement and is available on
+            request at {site.contact.enterprise}. We notify customers of any intended addition or
+            replacement of subprocessors at least 30 days before the change takes effect. Customers
+            have the right to object to new subprocessors on reasonable grounds related to data
+            protection.
           </p>
 
           <h2 className="t-h3 text-foreground mt-10">
@@ -148,27 +151,24 @@ export default function DpaPage() {
           <p>Shribhuti implements and maintains the following security measures:</p>
           <ul className="space-y-1">
             <li>
-              <strong>Access control:</strong> Role-based access, multi-factor authentication, audit
-              logging of all access events.
+              <strong>Access control:</strong> Role-based access and audit logging of all access
+              events.
             </li>
             <li>
               <strong>Encryption:</strong> TLS 1.3 for all data in transit. AES-256 for data at
               rest. Customer-managed encryption keys available on Enterprise tier.
             </li>
             <li>
-              <strong>Workspace isolation:</strong> Know-segregation means customer data is
-              logically separated per workspace. No cross-customer data share. No shared training
-              corpora.
+              <strong>Workspace isolation:</strong> Customer data is logically separated per
+              workspace. No cross-customer data share. No shared training corpora.
             </li>
             <li>
-              <strong>Audit and compliance:</strong> SOC 2 Type II certified (security,
-              availability, confidential). HIPAA Business Associate Agreement available on
-              Enterprise tier.
+              <strong>Audit and compliance:</strong> Customer audit rights are governed by Section 7
+              (Audit Rights).
             </li>
             <li>
-              <strong>Vulnerability management:</strong> Regular vulnerability scans, annual
-              penetration testing by an independent third party. Test summaries available to
-              Enterprise customers under NDA.
+              <strong>Vulnerability management:</strong> Regular vulnerability scans; findings are
+              tracked to remediation.
             </li>
             <li>
               <strong>Incident response:</strong> Documented incident response plan with engineering
@@ -176,9 +176,8 @@ export default function DpaPage() {
               action within 30 minutes of detection.
             </li>
             <li>
-              <strong>Personnel security:</strong> All Shribhuti personnel are subject to background
-              checks, sign confidentiality agreements, and complete mandatory security training
-              annually.
+              <strong>Personnel security:</strong> All Shribhuti personnel sign confidentiality
+              agreements and complete mandatory security training.
             </li>
           </ul>
 
@@ -222,8 +221,8 @@ export default function DpaPage() {
 
           <h2 className="t-h3 text-foreground mt-10">7. Audit Rights</h2>
           <p>
-            Shribhuti makes available to Enterprise customers its SOC 2 Type II report (issued
-            annually) and its penetration test summary (issued annually). If a Customer requires a
+            Shribhuti makes available to Enterprise customers, on request, a description of the
+            technical and organizational measures set out in Section 4. If a Customer requires a
             performed audit, Shribhuti and the Customer will agree on time, scope and duration prior
             to the audit to minimize operational impact. All costs incurred by Shribhuti in
             connection with the audit shall be borne by the Customer uncovered non-compliance of the
@@ -237,10 +236,10 @@ export default function DpaPage() {
 
           <h2 className="t-h3 text-foreground mt-10">8. Cross-Border Data Transfers</h2>
           <p>
-            Shribhuti hosts its core platform infrastructure in United States (AWS US regions,
-            Oregon and N. California). For international customers requiring additional safeguards
-            for cross-border transfers of personal data from the EEA, UK, or Switzerland to the
-            United States, Shribhuti agrees to authorize the amended Standard Contractual Clauses
+            For international customers requiring additional safeguards for cross-border transfers
+            of personal data from the EEA, UK, or Switzerland to the country where the deployment
+            hosts its infrastructure, Shribhuti agrees to authorize the amended Standard
+            Contractual Clauses
             (SCCs) approved by the European Commission (Commission Implementing Decision (EU)
             2021/914 of 4 June 2021), as well as any relevant UK or Swiss addenda.
           </p>

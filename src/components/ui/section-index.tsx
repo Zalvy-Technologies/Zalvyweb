@@ -68,7 +68,7 @@ export function SectionIndex({ items, label = "On this page" }: SectionIndexProp
                   href={`#${item.id}`}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-pill px-3 py-1.5 text-[0.8125rem] font-medium transition-colors duration-200",
+                    "inline-flex items-center gap-2 rounded-pill px-3 py-1.5 text-sm font-medium transition-colors duration-200",
                     isActive
                       ? "text-foreground bg-surface-overlay"
                       : "text-foreground-muted hover:text-foreground hover:bg-surface-overlay",

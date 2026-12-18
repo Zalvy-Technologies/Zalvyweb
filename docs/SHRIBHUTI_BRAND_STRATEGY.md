@@ -31,7 +31,7 @@ We are not restyling an agency. We are changing the **category** the visitor fil
 ### The three-word spine
 
 **Technology. Talent. Transformation.**
-Every page maps to one of these three words. Technology → Shribhuti Technologies + Labs. Talent → Shribhuti Education. Transformation → Shribhuti Ventures + the group's industrial platform ambition. Nothing ships that does not serve the spine.
+Every page maps to one of these three words. Technology → Shribhuti Technologies + Labs. Talent → Shribhuti Internships. Transformation → Shribhuti Ventures + the group's industrial platform ambition. Nothing ships that does not serve the spine.
 
 ### Strategic principles (non-negotiable)
 
@@ -53,7 +53,7 @@ Every page maps to one of these three words. Technology → Shribhuti Technologi
 | `/about`      | **Who We Are**          | Mission · Vision · Philosophy · founder · group principles             |
 | `/companies`  | **Our Companies**       | Interactive ecosystem of the four divisions + future platform          |
 | `/technology` | **Technology Services** | Six enterprise capabilities presented as products, not agency services |
-| `/education`  | **Education**           | Talent development platform — projects, readiness, portfolios, careers |
+| `/internships`  | **Education**           | Talent development platform — projects, readiness, portfolios, careers |
 | `/labs`       | **Labs**                | Research, experiments, and ideas becoming businesses                   |
 | `/ventures**  | **Ventures**            | Venture ecosystem, investment philosophy, industrial platform horizon  |
 | `/contact`    | **Contact**             | Enterprise-first, luxury minimal inquiry surface                       |
@@ -69,7 +69,7 @@ Every page maps to one of these three words. Technology → Shribhuti Technologi
 | `/solutions`, `/agents`, `/automation`, `/platform/*`, `/security`, `/services` | `/technology`             |
 | `/studio*`, `/blog`, `/changelog`                                               | `/labs`                   |
 | `/projects`, `/pricing`                                                         | `/companies` → `/contact` |
-| `/careers*`, `/careers/internship`, `/careers/bench`                            | `/education`              |
+| `/careers*`, `/careers/internship`, `/careers/bench`                            | `/internships`              |
 | `/search`                                                                       | `/`                       |
 
 ---
@@ -80,7 +80,7 @@ Every page maps to one of these three words. Technology → Shribhuti Technologi
 
 > **Building What Comes Next.**
 > Shribhuti Group creates intelligent technology, develops practical talent, and builds scalable ventures that solve real-world problems.
-> `Explore Our Companies` · `Partner With Us`
+> `Start a project` · `Apply for an internship`
 
 **Spine statement (home + about)**
 
@@ -90,7 +90,7 @@ Every page maps to one of these three words. Technology → Shribhuti Technologi
 **Divisions**
 
 > **Shribhuti Technologies** — Intelligent systems for enterprises: AI, automation, software, integration.
-> **Shribhuti Education** — An industry-grade development platform where learning ends in shipped work.
+> **Shribhuti Internships** — An industry-grade development platform where learning ends in shipped work.
 > **Shribhuti Labs** — Research and product invention: the group's long-horizon exploration arm.
 > **Shribhuti Ventures** — Founding and backing ventures that turn group capability into new enterprises.
 
@@ -116,7 +116,7 @@ Every page maps to one of these three words. Technology → Shribhuti Technologi
 ## 5. UX Improvements
 
 - **Narrative sequencing:** Hero → spine statement → division index → capability grid → operating principles → founder vision → CTA. Trust is built structurally before any ask.
-- **Two clear paths** on every page: _explore the group_ (Companies) and _engage the group_ (Partner With Us).
+- **Two clear paths** on every page: _explore the group_ (Companies) and _engage the group_ (Start a project).
 - **Mega menu as orientation device:** visitors instantly see the group shape without scrolling.
 - **Division cross-linking:** every division page links sideways (Technology ↔ Education ↔ Labs ↔ Ventures) so the ecosystem is felt, not just claimed.
 - **Form as qualification:** contact form asks for organization and intent (enterprise / talent) so inquiries route correctly on first touch.
@@ -125,7 +125,7 @@ Every page maps to one of these three words. Technology → Shribhuti Technologi
 ## 6. Brand Improvements
 
 - **Name architecture clarified:** parent = **SHRIBHUTI GROUP**; divisions = Shribhuti Technologies / Education / Labs / Ventures. The wordmark always carries the `GROUP` descriptor in tracked small caps.
-- **New monogram:** a geometric serpentine _S_ (chrome platinum gradient) — ownable, legible at 20px, works in one color.
+- **Infinity mark:** a single continuous-line lemniscate that also reads as an S — mathematically mirrored, legible at 24px, and rendered with `currentColor`. Source lockups and usage rules live at `/brand`.
 - **Domain of voice:** from vendor language to institution language ("the group", "the standard", "the horizon").
 - **Founder presence:** Manikanta Suryasai Sunkara appears once, on Who We Are, as author of the vision — not as a team photo caption.
 - **Naming discipline:** no product codenames, no "v4" badges, no release-note theater on the homepage.
@@ -136,12 +136,12 @@ Every page maps to one of these three words. Technology → Shribhuti Technologi
 
 | Role                                  | Token                                   | Value                                |
 | ------------------------------------- | --------------------------------------- | ------------------------------------ |
-| Deep Black (canvas)                   | `--token-canvas`                        | `#06070B`                            |
-| Midnight (surface)                    | `--token-surface`                       | `#0B0C11`                            |
-| Graphite (raised)                     | `--token-surface-raised`                | `#101218`                            |
-| Platinum Silver (foreground / accent) | `--token-foreground` / `--token-accent` | `#F0F1F3` / `#E9EBEE`                |
-| Electric Blue (single accent)         | `--token-iris`                          | `#3B82F6` (dark) · `#2563EB` (light) |
-| Gallery White (light canvas)          | `--token-canvas`                        | `#FAFAF9`                            |
+| Ink Black (canvas)                    | `--token-canvas`                        | `#0B0B0F`                            |
+| Midnight (surface)                    | `--token-surface`                       | `#0F1016`                            |
+| Graphite (raised)                     | `--token-surface-raised`                | `#16171E`                            |
+| Warm Ivory (foreground / accent)      | `--token-foreground` / `--token-accent` | `#F7F3EA`                            |
+| Champagne (single accent)             | `--token-iris`                          | `#C9A96E` (dark) · `#7A5A24` (light) |
+| Warm Ivory (light canvas)             | `--token-canvas`                        | `#F7F3EA`                            |
 
 Functional colors (success/warning/danger) remain for status only — never decoration.
 
@@ -160,9 +160,9 @@ Functional colors (success/warning/danger) remain for status only — never deco
 
 ## 8. Motion Direction
 
-- **Cinematic hero:** headline lines mask-reveal upward (0.7s, `cubic-bezier(0.2,0,0,1)`), serif accent word blurs in last, subhead + CTAs follow at 80ms stagger, division strip settles last.
-- **Parallax:** hero fades and drifts 42px on scroll; grid opacity dissolves — content never fights the background.
-- **Scroll reveals:** `blur-in → rise` on all section bodies (existing `Reveal` system, IntersectionObserver, no layout thrash).
+- **LCP-first hero:** no first-load entrance work. The identity mark draws once over 1.6s in the hero/loader and never loops.
+- **Parallax:** hero content and plate drift subtly on scroll, disabled under reduced motion.
+- **Scroll reveals:** `blur-in → rise` below the fold through one idle-initialized IntersectionObserver; initial-viewport content is never hidden and replayed.
 - **Hover grammar:** rows wash left→right, arrows translate 4px, borders brighten one step, cards lift 2px — all `140–320ms`, all disabled under `prefers-reduced-motion`.
 - **Page transitions:** existing blur/opacity crossfade retained (0.35s) — continuity without spectacle.
 - **What we removed:** particle fields, ping loops, gradient text sweeps, bouncing badges. Nothing blinks. Nothing loops in the periphery.

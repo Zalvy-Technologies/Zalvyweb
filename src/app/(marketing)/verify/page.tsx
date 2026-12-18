@@ -6,7 +6,7 @@ import { CertificateVerificationTool } from "./verify-tool";
 export const metadata: Metadata = buildPageMetadata({
   title: "Credential Verification",
   description:
-    "Look up Shribhuti credentials — diplomas, program completions, and enterprise-issued certificates by certificate ID.",
+    "Look up a Shribhuti credential by certificate ID. Sample registry: records shown are demonstration data, not issued credentials.",
   path: "/verify",
 });
 
